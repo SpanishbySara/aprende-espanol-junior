@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorea por verbos · Estudio español</title>
+<meta name="claude:search" content="Dibujo para colorear por verbos para niños, unidad 4 Estudio español: cinco dibujos (el colegio, un gato, la playa, el espacio y el fondo del mar) divididos en zonas, cada una con un verbo conjugado (comemos, lees, escribo). Una leyenda da un color a cada persona (yo amarillo, tú rojo, él/ella verde…); el alumno elige el color y toca la zona para pintarla, y solo se pinta si acierta. Verbos regulares -ar, -er, -ir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE a colouring book page for a 10-year-old, calm and rewarding
+   IDEA colour-by-number, but the numbers are verb endings: each person has its crayon
+   PICTURE a big line drawing of a school, tree, sun, kite and ball that fills with colour as she gets them right
+   COLOUR sunny yellow ground, white page with ink outlines; six crayon colours, one per person
+   TYPE Baloo 2 + Nunito; LAYOUT back button, crayon box, drawing filling the width, progress line */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--blue:#2459d6;--ok:#1f9d55;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(12px,2.5vw,36px) max(3vw,16px) 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font:800 clamp(36px,5.4vw,66px)/1 "Baloo 2",sans-serif;margin:0}
+.e{font-family:var(--emo);font-weight:400}
+.lead{margin:0;color:var(--mute);font-weight:800}
+.box{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.crayon{font:800 clamp(15px,1.8vw,19px)/1.1 Nunito,sans-serif;min-height:64px;border-radius:18px;border:4px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s}
+.crayon i{display:block;width:70%;height:18px;border-radius:9px;background:var(--c);border:3px solid var(--ink)}
+.crayon[aria-pressed=true]{transform:translateY(-6px);background:var(--c);box-shadow:0 11px 0 rgba(0,0,0,.25)}
+.crayon[aria-pressed=true] i{background:#fff}
+.crayon:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.page{background:#fff;border:5px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(8px,1.4vw,16px);overflow:hidden}
+svg{display:block;width:100%;height:auto;border-radius:20px}
+.zone{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;cursor:pointer;transition:fill .35s}
+.zone:hover{fill:#fff8d6}
+.zone.done{cursor:default}
+.zone.no{animation:flash .5s}
+@keyframes flash{0%,100%{stroke:var(--ink)}30%,70%{stroke:var(--red);stroke-width:9}}
+.deco{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.deco .w{fill:#fff}.deco .k{fill:var(--ink);stroke:none}.deco .thin{stroke-width:2.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:800 18px/1 Nunito,sans-serif;min-height:52px;padding:0 18px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.tab:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.lab{font:800 17px "Baloo 2",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.lab.done{opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar{flex:1 1 220px;height:22px;border-radius:11px;background:rgba(255,255,255,.6);border:3px solid var(--ink);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.fb{font:800 clamp(20px,2.6vw,28px)/1.2 "Baloo 2",sans-serif;min-height:1.3em;margin:0;text-align:center}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+button.plain{font:800 18px/1 Nunito,sans-serif;min-height:52px;padding:0 20px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.plain:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.top{display:flex}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+@media(max-width:640px){.box{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.zone,.crayon,.bar b,.back{transition:none}.zone.no{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="back" href="../../index.html#ninos-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div><h1>Colorea por verbos <span class="e">🖍️</span></h1>
+<p class="lead">Cada persona tiene su color. Elige un color y toca las zonas con un verbo de esa persona.</p></div>
+<div class="tabs" id="tabs" role="group" aria-label="Dibujos"></div>
+<div class="box" id="box" role="group" aria-label="Colores"></div>
+<div class="page">
+<svg viewBox="0 0 800 560" id="pic" role="img" aria-label="Dibujo para colorear">
+  <g id="zones"></g>
+  <g class="deco" id="deco"></g>
+  <g id="labs"></g>
+</svg>
+</div>
+<p class="fb" id="fb" aria-live="polite"></p>
+<div class="row"><div class="bar" aria-hidden="true"><b id="prog"></b></div><span class="lead" id="count"></span><button class="plain" id="new">🔄 Otros verbos</button></div>
+</div>
+<script>
+{
+const V=["desayunar","estudiar","escuchar","hablar","cenar","caminar","cocinar","dibujar","cantar","bailar","nadar","comer","beber","leer","aprender","correr","escribir","abrir","compartir","vivir"];
+const EN={ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]};
+const form=(v,k)=>v.slice(0,-2)+EN[v.slice(-2)][k];
+const P=[["yo","#ffd23f","amarillo"],["tú","#ef4b3f","rojo"],["él / ella","#4cbb5a","verde"],["nosotros","#5aa9f0","azul"],["vosotros","#f59a3c","naranja"],["ellos / ellas","#9a6a43","marrón"]];
+const star=(cx,cy,R,r,n=5)=>'<polygon points="'+[...Array(n*2)].map((_,i)=>{const a=Math.PI*i/n-Math.PI/2,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(1)+","+(cy+d*Math.sin(a)).toFixed(1)}).join(" ")+'"/>';
+/* Each drawing: z = shapes in drawing order.
+   [shape, person, labelX, labelY, maxLetters] is a zone with a verb;
+   [shape, -1, k] is an extra piece that is painted with zone number k. */
+const D=[
+{name:"El colegio",z:[
+ ['<rect x="0" y="0" width="800" height="404"/>',3,95,120,12],
+ ['<rect x="0" y="400" width="800" height="160"/>',2,95,515,12],
+ ['<circle cx="560" cy="78" r="52"/>',0,560,78,9],
+ ['<polygon points="170,205 215,255 170,305 125,255"/>',4,170,255,8],
+ ['<ellipse cx="120" cy="400" rx="85" ry="46"/>',2,120,398,11],
+ ['<polygon points="330,560 470,560 428,432 372,432"/>',0,400,515,10],
+ ['<rect x="648" y="290" width="62" height="135" rx="6"/>',5,679,370,6],
+ ['<circle cx="679" cy="228" r="84"/>',2,679,222,11],
+ ['<rect x="222" y="220" width="356" height="212"/>',4,400,318,12],
+ ['<polygon points="200,222 400,112 600,222"/>',1,318,200,9],
+ ['<polygon points="404,36 492,56 404,80"/>',1,432,58,5],
+ ['<circle cx="400" cy="168" r="34"/>',0,400,168,6],
+ ['<rect x="240" y="244" width="92" height="66" rx="6"/>',3,286,277,8],
+ ['<rect x="468" y="244" width="92" height="66" rx="6"/>',3,514,277,8],
+ ['<rect x="240" y="346" width="92" height="62" rx="6"/>',3,286,377,8],
+ ['<rect x="468" y="346" width="92" height="62" rx="6"/>',3,514,377,8],
+ ['<rect x="360" y="352" width="80" height="80" rx="6"/>',5,400,392,8],
+ ['<circle cx="245" cy="488" r="34"/>',1,245,488,6]],
+ deco:'<g class="w"><ellipse cx="300" cy="70" rx="58" ry="24"/><ellipse cx="340" cy="54" rx="40" ry="22"/></g><path d="M404 112V30M170 305q-15 25 5 45M286 244v66M514 244v66M286 346v62M514 346v62M215 466q30 22 60 0M600 470l10-14 10 14 10-14 10 14M720 470l10-14 10 14"/><circle class="k" cx="430" cy="414" r="5"/>'},
+{name:"El gato",z:[
+ ['<rect x="0" y="0" width="800" height="430"/>',3,600,95,12],
+ ['<rect x="0" y="430" width="800" height="130"/>',5,95,522,11],
+ ['<rect x="70" y="70" width="200" height="170" rx="10"/>',0,120,198,8],
+ ['<ellipse cx="400" cy="472" rx="270" ry="58"/>',1,215,490,10],
+ ['<path d="M295 410q-110-10-95-120q4-28-22-24q-40 70 55 168z"/>',-1,4],
+ ['<ellipse cx="400" cy="372" rx="125" ry="100"/>',4,400,395,11],
+ ['<polygon points="328,170 340,92 390,145"/>',-1,5],
+ ['<polygon points="472,170 460,92 410,145"/>',-1,5],
+ ['<circle cx="400" cy="215" r="82"/>',4,400,268,10],
+ ['<circle cx="655" cy="455" r="52"/>',2,655,455,8],
+ ['<path d="M650 330h86l-12 92h-62z"/>',5,693,370,6],
+ ['<ellipse cx="693" cy="285" rx="66" ry="48"/>',2,693,282,9]],
+ deco:'<path d="M170 70v170M70 155h200M120 100l20-20M195 110l25-25"/><ellipse class="w" cx="372" cy="200" rx="15" ry="19"/><ellipse class="w" cx="428" cy="200" rx="15" ry="19"/><circle class="k" cx="375" cy="203" r="8"/><circle class="k" cx="431" cy="203" r="8"/><path class="k" d="M390 226h20l-10 11z"/><path d="M400 237q-10 14-22 6M400 237q10 14 22 6M350 228l-50-8M350 240l-48 6M450 228l50-8M450 240l48 6M340 450q20 22 40 0M420 450q20 22 40 0" class="thin"/><path d="M620 435q35 10 70 0M615 465q40 12 80-4M640 405q-10 50 25 100" class="thin"/>'},
+{name:"La playa",z:[
+ ['<rect x="0" y="0" width="800" height="300"/>',3,110,80,12],
+ ['<rect x="0" y="260" width="800" height="130"/>',2,720,335,11],
+ ['<path d="M0 372Q200 338 400 364T800 356V560H0z"/>',0,415,535,11],
+ ['<circle cx="680" cy="95" r="58"/>',4,680,95,10],
+ ['<path d="M120 300A130 130 0 0 1 380 300z"/>',1,250,258,10],
+ ['<polygon points="545,170 545,292 625,292"/>',0,567,268,5],
+ ['<polygon points="470,300 640,300 612,340 496,340"/>',5,555,320,9],
+ ['<rect x="300" y="430" width="200" height="70" rx="8"/>',3,400,465,12],
+ ['<circle cx="625" cy="468" r="44"/>',1,625,482,6],
+ ['<polygon points="115,440 195,440 183,522 127,522"/>',4,155,482,5],
+ [star(720,520,34,15),4,720,522,5]],
+ deco:'<path d="M250 300L262 470M120 300q32-24 65 0q32-24 65 0q32-24 65 0q32-24 65 0M545 170v-6M300 445h200M300 485h200M590 446q35 12 70 0M115 440q40-40 80 0M260 140q12-12 24 0q12-12 24 0M380 110q10-10 20 0q10-10 20 0"/>'},
+{name:"El espacio",z:[
+ ['<rect x="0" y="0" width="800" height="560"/>',3,150,470,12],
+ ['<circle cx="130" cy="115" r="72"/>',0,130,115,10],
+ ['<circle cx="640" cy="160" r="78"/>',4,640,128,9],
+ ['<circle cx="560" cy="440" r="48"/>',2,560,440,7],
+ ['<polygon points="360,380 440,380 400,490"/>',0,400,415,5],
+ ['<polygon points="342,288 268,412 342,386"/>',4,317,372,5],
+ ['<polygon points="458,288 532,412 458,386"/>',4,483,372,5],
+ ['<path d="M400 72Q474 160 462 382H338Q326 160 400 72z"/>',1,400,322,8],
+ ['<circle cx="400" cy="226" r="36"/>',3,400,226,6],
+ [star(270,95,44,19),0,270,98,4],
+ [star(720,340,42,18),0,720,343,4],
+ [star(90,300,40,17),0,90,303,4]],
+ deco:'<circle cx="105" cy="95" r="12"/><circle cx="160" cy="145" r="9"/><ellipse cx="640" cy="168" rx="122" ry="26" transform="rotate(-12 640 168)"/><path d="M362 140h76" class="thin"/><g class="k"><circle cx="210" cy="230" r="4"/><circle cx="520" cy="60" r="4"/><circle cx="760" cy="470" r="4"/><circle cx="60" cy="520" r="4"/><circle cx="300" cy="520" r="4"/><circle cx="760" cy="60" r="4"/></g>'},
+{name:"El fondo del mar",z:[
+ ['<rect x="0" y="0" width="800" height="560"/>',3,120,70,12],
+ ['<path d="M0 470Q200 440 400 468T800 462V560H0z"/>',0,400,530,11],
+ ['<polygon points="510,250 620,165 620,335"/>',-1,2],
+ ['<ellipse cx="360" cy="250" rx="175" ry="100"/>',4,330,270,12],
+ ['<polygon points="535,420 480,388 480,452"/>',-1,3],
+ ['<ellipse cx="600" cy="420" rx="72" ry="40"/>',1,612,420,8],
+ ['<path d="M70 470C40 400 120 360 80 290C66 255 112 245 120 280C150 370 106 400 140 470z"/>',2,104,420,5],
+ ['<path d="M700 470C680 400 750 360 720 300C710 270 750 262 756 290C780 370 748 400 770 470z"/>',2,742,420,4],
+ [star(240,495,46,20),1,240,498,5],
+ ['<path d="M500 512a48 48 0 0 1 96 0z"/>',4,548,496,6],
+ ['<ellipse cx="690" cy="512" rx="70" ry="34"/>',5,690,514,8]],
+ deco:'<circle class="w" cx="230" cy="215" r="20"/><circle class="k" cx="226" cy="215" r="10"/><path d="M190 280q25 18 50 0M420 160q30 90 0 180M470 175q25 75 0 150M300 165q60-50 110 0" class="thin"/><circle class="k" cx="557" cy="412" r="6"/><path d="M548 512v-44M528 512l-14-36M568 512l14-36" class="thin"/><g class="w"><circle cx="190" cy="130" r="12"/><circle cx="210" cy="95" r="8"/><circle cx="196" cy="62" r="6"/><circle cx="660" cy="345" r="10"/><circle cx="676" cy="315" r="7"/><circle cx="520" cy="80" r="14"/><circle cx="540" cy="40" r="9"/></g>'}];
+const $=id=>document.getElementById(id);
+let cur=0,pic=0,words=[],done=new Set(),zones=[];
+$("tabs").innerHTML=D.map((d,i)=>`<button class="tab" data-i="${i}" aria-pressed="${i===0}" title="${d.name}">Dibujo ${i+1}</button>`).join("");
+$("tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;pic=+b.dataset.i;$("tabs").querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));build()};
+$("box").innerHTML=P.map((p,k)=>`<button class="crayon" style="--c:${p[1]}" data-k="${k}" aria-pressed="${k===0}" aria-label="${p[2]}: ${p[0]}"><i></i>${p[0]}</button>`).join("");
+$("box").onclick=e=>{const b=e.target.closest(".crayon");if(!b)return;cur=+b.dataset.k;$("box").querySelectorAll(".crayon").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+function build(){
+  const d=D[pic];done=new Set();const used=new Set();
+  zones=d.z.filter(z=>z[1]>=0);
+  words=zones.map(z=>{const max=z[4]||12,all=V.map(v=>form(v,z[1])),fit=all.filter(f=>f.length<=max),ok=fit.length?fit:[all.reduce((a,b)=>b.length<a.length?b:a)];let pool=ok.filter(f=>!used.has(f));if(!pool.length)pool=ok;const w=pool[Math.floor(Math.random()*pool.length)];used.add(w);return w});
+  let n=0;
+  $("zones").innerHTML=d.z.map(z=>z[0].replace(/\/>$/,` class="zone" data-n="${z[1]>=0?n++:z[2]}"/>`)).join("");
+  $("deco").innerHTML=d.deco;
+  $("labs").innerHTML=zones.map((z,i)=>`<text class="lab" id="l${i}" x="${z[2]}" y="${z[3]}">${words[i]}</text>`).join("");
+  $("pic").setAttribute("aria-label","Dibujo para colorear: "+d.name);
+  $("fb").textContent="";progress();
+}
+function progress(){$("prog").style.width=(done.size/zones.length*100)+"%";$("count").textContent=`${done.size} de ${zones.length} zonas`}
+$("zones").onclick=e=>{
+  const z=e.target.closest(".zone");if(!z)return;const n=+z.dataset.n;if(done.has(n))return;
+  const fb=$("fb");
+  if(zones[n][1]===cur){
+    done.add(n);$("zones").querySelectorAll(`[data-n="${n}"]`).forEach(x=>{x.style.fill=P[cur][1];x.classList.add("done")});$("l"+n).classList.add("done");
+    fb.className="fb ok";fb.textContent=`¡Muy bien! ${P[cur][0].split(" ")[0]} ${words[n]}`;progress();
+    if(done.size===zones.length){fb.textContent="¡Precioso! Has pintado todo el dibujo 🎨🎉"}
+  }else{
+    $("zones").querySelectorAll(`[data-n="${n}"]`).forEach(x=>{x.classList.remove("no");void x.getBoundingClientRect();x.classList.add("no")});
+    fb.className="fb no";fb.textContent=`«${words[n]}» no va con «${P[cur][0]}». Mira el final del verbo.`;
+  }
+};
+$("new").onclick=build;
+build();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El día de Leo · Estudio español</title>
+<meta name="claude:search" content="Ficha interactiva para niños, unidad 4 Estudio español: un texto sobre el día de Leo en el colegio con huecos para escribir verbos regulares en -ar, -er e -ir en presente, que se corrige sola, y una segunda parte para ordenar el día de la mañana a la noche tocando las frases. Fondo amarillo, tarjetas grandes, para la clase o para casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly worksheet from an activity book, for 10-year-olds
+   IDEA a printed page about Leo's school day with blanks to fill and strips to order
+   PICTURE the story card with chunky write-in blanks; a sun-to-moon order track
+   COLOUR sunny yellow ground, cream cards, blue blanks, green right, red to fix
+   TYPE Baloo 2 + Nunito; LAYOUT back button, title, two stacked cards */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--blue:#2459d6;--ok:#1f9d55;--tint:#fff3c2;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(12px,2.5vw,36px) max(3vw,16px) 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font:800 clamp(38px,5.6vw,70px)/1 "Baloo 2",sans-serif;margin:0}
+h1 .e,.e{font-family:var(--emo);font-weight:400}
+h2{font:800 clamp(28px,3.4vw,40px)/1.05 "Baloo 2",sans-serif;margin:0 0 6px}
+.lead{margin:0;color:var(--mute);font-weight:800}
+.card{background:var(--card);border:5px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(20px,3.4vw,40px)}
+.num{display:inline-block;color:#fff;background:var(--blue);font:800 15px/1 Nunito,sans-serif;padding:.45em 1em;border-radius:99px;margin-bottom:10px}
+.story{font-size:clamp(19px,2.2vw,24px);line-height:2.3;margin:12px 0 0}
+.story input{font:800 1em Nunito,sans-serif;width:7.6em;padding:0 8px;border:0;border-bottom:4px solid var(--blue);background:#e3ebff;color:var(--ink);border-radius:8px 8px 0 0;min-height:44px}
+.story input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.story input.ok{border-color:var(--ok);background:#d6f5e2}
+.story input.no{border-color:var(--red);background:#fdd5d1}
+.story em{font-style:normal;color:var(--mute);font-size:.8em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button{font:800 18px/1 Nunito,sans-serif;min-height:52px;padding:0 20px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button:active{translate:0 2px}
+.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.fb{font:800 22px/1.2 "Baloo 2",sans-serif;min-height:1.3em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.track{display:flex;justify-content:space-between;font:clamp(30px,4vw,44px)/1 var(--emo);margin:14px 0 6px}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
+.order li{counter-increment:n;display:flex;align-items:center;gap:12px;background:#d6f5e2;border:3px solid var(--ok);border-radius:16px;padding:10px 14px;font-weight:800;font-size:20px}
+.order li::before{content:counter(n);display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;font:800 20px/1 "Baloo 2",sans-serif}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}
+.pool button{text-align:left;min-height:64px;font-size:20px;display:flex;gap:12px;align-items:center;border-radius:18px;background:var(--tint);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.pool button .e{font-size:30px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-8px 0}75%{translate:8px 0}}
+.top{display:flex}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.back{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="back" href="../../index.html#ninos-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div><h1>El día de Leo <span class="e">🎒</span></h1><p class="lead">Lee, escribe los verbos y ordena el día.</p></div>
+
+<section class="card">
+<span class="num">Parte 1</span>
+<h2>Escribe el verbo</h2>
+<p class="lead">Mira bien quién hace la acción: yo, tú, nosotros…</p>
+<div class="story" id="story"></div>
+<div class="btns"><button class="go" id="check">Comprobar</button><button id="clear">Borrar</button><span class="fb" id="fb1" aria-live="polite"></span></div>
+</section>
+
+<section class="card">
+<span class="num">Parte 2</span>
+<h2>Ordena el día de Leo</h2>
+<p class="lead">Toca las frases en orden: de la mañana a la noche.</p>
+<div class="track" aria-hidden="true"><span>🌅</span><span>☀️</span><span>🌇</span><span>🌙</span></div>
+<ol class="order" id="order"></ol>
+<div class="pool" id="pool"></div>
+<div class="btns"><button id="again">Empezar otra vez</button><span class="fb" id="fb2" aria-live="polite"></span></div>
+</section>
+</div>
+<script>
+{
+const T=["¡Hola! Me llamo Leo y tengo diez años. Por la mañana, yo ",["desayuno","desayunar"]," cereales y ",["bebo","beber"]," leche con mi hermana. En clase, nosotros ",["estudiamos","estudiar"]," español. La profe ",["habla","hablar"]," y nosotros ",["escuchamos","escuchar"],". Yo ",["abro","abrir"]," el libro y ",["escribo","escribir"]," en el cuaderno. ¿Y tú? ¿Tú ",["aprendes","aprender"]," español también? A mediodía, mis amigos ",["comen","comer"]," en el comedor conmigo y yo ",["comparto","compartir"]," mi fruta. Por la noche, mi familia ",["cena","cenar"]," a las ocho y después mi padre ",["lee","leer"]," un cuento."];
+const D=[["🥣","Desayuno cereales."],["📗","Abro el libro en clase."],["✏️","Escribo en el cuaderno."],["🍽️","Como en el comedor."],["🍝","Ceno con mi familia."],["📖","Leo un cuento en la cama."]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+let h="",k=0;
+for(const p of T){if(typeof p==="string")h+=esc(p);else{h+='<input id="v'+k+'" data-a="'+p[0]+'" aria-label="Verbo '+(k+1)+': '+p[1]+'" autocomplete="off" autocapitalize="off" spellcheck="false"> <em>('+p[1]+')</em>';k++}}
+$("story").innerHTML=h;
+const ins=[...document.querySelectorAll("#story input")];
+$("check").onclick=()=>{let ok=0;ins.forEach(x=>{const r=norm(x.value)===norm(x.dataset.a);x.className=r?"ok":"no";if(r)ok++});
+  const f=$("fb1");f.className="fb "+(ok===ins.length?"ok":"no");f.textContent=ok===ins.length?"¡Perfecto! "+ok+" de "+ins.length+" ⭐":ok+" de "+ins.length+". Revisa las rojas."};
+$("clear").onclick=()=>{ins.forEach(x=>{x.value="";x.className=""});$("fb1").textContent=""};
+let next=0;
+function setup(){
+  next=0;$("order").innerHTML="";$("fb2").textContent="";
+  const idx=D.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $("pool").innerHTML=idx.map(i=>'<button data-i="'+i+'"><span class="e">'+D[i][0]+'</span>'+esc(D[i][1])+'</button>').join("");
+}
+$("pool").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(+b.dataset.i===next){const li=document.createElement("li");li.textContent=D[next][1];$("order").append(li);b.remove();next++;
+    const f=$("fb2");if(next===D.length){f.className="fb ok";f.textContent="¡Muy bien! Ya sabes el día de Leo 🌙"}else{f.className="fb ok";f.textContent="¡Sí!"}}
+  else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");const f=$("fb2");f.className="fb no";f.textContent="Todavía no. ¿Qué hace Leo antes?"}};
+$("again").onclick=setup;
+setup();
+}
+</script>
+</body>
+</html>

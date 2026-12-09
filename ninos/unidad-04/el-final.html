@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El final · Estudio español</title>
+<meta name="claude:search" content="Juego de conjugación para niños, unidad 4 Estudio español: verbos regulares de la rutina en -ar, -er e -ir. En «El final» se elige la terminación correcta del presente; en «¿Quién?» se elige la persona que corresponde al verbo. Diez preguntas por ronda con estrellas y botones grandes para la pizarra digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud, warm classroom quiz for 10-year-olds
+   IDEA a verb machine: the stem stays, the child snaps on the right ending
+   PICTURE the big sentence with the missing ending, six chunky ending buttons
+   COLOUR sunny yellow ground, cream card, red endings, green right, star row
+   TYPE Baloo 2 + Nunito; LAYOUT back button, mode tabs, one big card, answer grid */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--teal:#13917f;--blue:#2459d6;--ok:#1f9d55;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(12px,2.5vw,36px) max(3vw,16px) 40px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font:800 clamp(36px,5vw,64px)/1 "Baloo 2",sans-serif;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{font:800 18px/1 Nunito,sans-serif;min-height:52px;padding:0 18px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button:active{translate:0 2px}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.stars{font:800 clamp(22px,3vw,34px)/1 var(--emo);letter-spacing:.05em;min-height:1.2em}
+.card{background:var(--card);border:5px solid var(--ink);border-radius:36px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vw,26px);text-align:center;min-height:52vh;justify-content:center}
+.pic{font:clamp(60px,9vw,120px)/1 var(--emo)}
+.q{font:800 clamp(38px,6.4vw,84px)/1.05 "Baloo 2",sans-serif;text-wrap:balance}
+.q i{font-style:normal;color:var(--red);border-bottom:6px dashed var(--red);padding:0 .15em}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,720px)}
+.opts button{min-height:72px;font:800 clamp(24px,3.4vw,40px)/1 "Baloo 2",sans-serif;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{font:800 clamp(22px,3vw,34px)/1.2 "Baloo 2",sans-serif;min-height:1.3em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.end .big{font:800 clamp(48px,8vw,110px)/1 "Baloo 2",sans-serif}
+.go{background:var(--ok);border-color:var(--ok);color:#fff;min-width:180px}
+.tip{color:var(--mute);font-weight:800;margin:0}
+.top{display:flex}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media(max-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.back{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="back" href="../../index.html#ninos-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div class="row"><h1>El final</h1><div class="tabs">
+  <button class="tab" data-m="fin" aria-pressed="true">El final</button>
+  <button class="tab" data-m="who" aria-pressed="false">¿Quién?</button>
+</div></div>
+<div class="row"><p class="tip" id="tip"></p><div class="stars" id="stars" aria-label="Estrellas"></div></div>
+<div class="card" id="card" aria-live="polite"></div>
+</div>
+<script>
+{
+const V=[["desayunar","🥣","cereales"],["estudiar","📚","español"],["escuchar","👂","a la profe"],["hablar","🗣️","con amigos"],["cenar","🍝","en casa"],["comer","🍽️","en el comedor"],["beber","🥛","leche"],["leer","📖","un libro"],["aprender","🧠","español"],["escribir","✏️","en el cuaderno"],["abrir","📗","el libro"],["compartir","🤝","los colores"]];
+const P=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"];
+const EN={ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]};
+const ends=v=>EN[v.split(" ")[0].slice(-2)];
+const S=[["Yo",0],["Tú",1],["Leo",2],["La profe",2],["Mi madre",2],["Leo y yo",3],["Nosotras",3],["Vosotros",4],["Mis amigos",5],["Ellas",5]];
+const TIP={fin:"Elige el final correcto del verbo.",who:"¿Quién hace la acción? Elige la persona."};
+const $=id=>document.getElementById(id),card=$("card");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let mode="fin",n=0,ok=0,res=[],busy=false;
+function stars(){$("stars").textContent=res.map(r=>r?"⭐":"▫️").join("")}
+function round(){
+  if(n===10)return end();
+  busy=false;const v=V[rnd(V.length)],st=v[0].slice(0,-2),E=ends(v[0]);let q,opts,ans,full;
+  if(mode==="fin"){const s=S[rnd(S.length)];ans=E[s[1]];full=s[0]+" "+st+ans+" "+v[2]+".";q=esc(s[0])+" "+esc(st)+"<i>?</i> "+esc(v[2]);opts=[...new Set(E)]}
+  else{const k=rnd(6);ans=P[k];full=P[k].split(" ")[0]+" "+st+E[k]+" "+v[2]+".";q="¿Quién "+esc(st)+"<i>"+E[k]+"</i>?";opts=shuf(P)}
+  card.innerHTML='<div class="pic">'+v[1]+'</div><div class="q">'+q+'</div><div class="opts">'+opts.map(o=>'<button>'+esc(o)+'</button>').join("")+'</div><div class="fb" id="fb"></div>';
+  card.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;busy=true;
+    const right=b.textContent===ans;res.push(right);n++;if(right)ok++;stars();
+    b.classList.add(right?"ok":"no");if(!right)[...card.querySelectorAll(".opts button")].find(x=>x.textContent===ans).classList.add("ok");
+    const fb=$("fb");fb.className="fb "+(right?"ok":"no");fb.textContent=right?"¡Muy bien! "+full:"Casi. "+full;
+    setTimeout(round,2000)};
+}
+function end(){
+  const msg=ok>=9?"¡Eres un campeón! 🏆":ok>=6?"¡Muy bien! 👏":"¡Vamos otra vez! 💪";
+  card.innerHTML='<div class="end"><div class="big">'+ok+' de 10</div></div><div class="q" style="font-size:clamp(28px,4vw,52px)">'+msg+'</div><button class="go" id="again">Jugar otra vez</button>';
+  $("again").onclick=start;$("again").focus();
+}
+function start(){n=0;ok=0;res=[];stars();$("tip").textContent=TIP[mode];round()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelector("h1").textContent=b.textContent;start()});
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas de verbos · Estudio español</title>
+<meta name="claude:search" content="Barajador de tarjetas para la clase de español de niños, unidad 4 Estudio español: doce verbos regulares de la rutina en -ar, -er e -ir, como desayunar, comer, leer o escribir. Nivel 1 con dibujo y verbo, nivel 2 solo con dibujo para adivinar y nivel 3 con una persona para conjugar. Las tarjetas pasan rápido y se paran con un clic; grande para proyectar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE classroom game for 10-year-olds, projected on the board
+   IDEA a stack of picture cards flicking past, stopped by the teacher's click
+   PICTURE one huge card with a big emoji and the verb
+   COLOUR sunny yellow ground, cream card, ink; red endings, teal answers
+   TYPE Baloo 2 + Nunito; LAYOUT back button, card fills the screen, slim control bar */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--teal:#13917f;--blue:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.5vw,36px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.stage{flex:1;position:relative;cursor:pointer;outline:none;min-height:340px}
+.card{position:absolute;inset:0;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,52px);box-shadow:0 clamp(6px,.8vw,14px) 0 rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,30px);padding:clamp(56px,9vh,100px) clamp(20px,4vw,60px) clamp(24px,5vh,60px);text-align:center;overflow:hidden}
+.stage:focus-visible .card{outline:5px solid var(--blue);outline-offset:4px}
+.chip{position:absolute;top:clamp(14px,2.4vh,30px);left:clamp(14px,2vw,34px);color:#fff;background:var(--blue);font:800 clamp(16px,1.8vw,28px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.left{position:absolute;top:clamp(16px,2.6vh,34px);right:clamp(14px,2vw,34px);font-weight:800;color:var(--mute);font-size:clamp(14px,1.3vw,20px)}
+.pic{font:clamp(70px,min(12vw,18vh),200px)/1 var(--emo)}
+.big{font:800 clamp(44px,min(8vw,13vh),150px)/1.05 "Baloo 2",system-ui,sans-serif;text-wrap:balance}
+.big i{font-style:normal;color:var(--red)}
+.who{font:800 clamp(30px,min(5vw,8vh),90px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+.ans{background:var(--teal);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(22px,min(3.4vw,6vh),60px)/1.2 "Baloo 2",sans-serif;max-width:min(92%,30ch)}
+.ans b{color:#ffd23f}
+.msg{font:800 clamp(30px,min(5vw,8vh),80px)/1.1 "Baloo 2",sans-serif;color:var(--mute);text-wrap:balance}
+.spin .card{border-style:dashed}
+.stop{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#fff1b8}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff;min-width:120px}.go:hover{background:#17804a}
+#see{background:#9b6fd6;border-color:#9b6fd6;color:#fff}#see:hover{background:#8459c4}
+#del{background:var(--red);border-color:var(--red);color:#fff}#del:hover{background:#c92a21}
+#reset{background:#7fd3f5;border-color:#7fd3f5}#reset:hover{background:#5fc4ee}
+.lv,.lv:hover{background:#ffc400;border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lv[aria-pressed=true]::before{content:'✓ '}
+.top{display:flex}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stop{animation:none}.back{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../../index.html#ninos-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Barajar o parar las tarjetas">
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Barajar</button>
+  <button id="see">Ver respuesta</button>
+  <button id="del">Eliminar tarjeta</button>
+  <button id="reset" disabled>Recuperar todas</button>
+  <button class="lv" data-l="1" aria-pressed="true">Nivel 1</button>
+  <button class="lv" data-l="2" aria-pressed="false">Nivel 2</button>
+  <button class="lv" data-l="3" aria-pressed="false">Nivel 3</button>
+</div>
+<script>
+{
+const V=[
+ ["desayunar","🥣","Desayuno cereales."],
+ ["estudiar","📚","Estudio español."],
+ ["escuchar","👂","Escucho a la profe."],
+ ["hablar","🗣️","Hablo con mis amigos."],
+ ["cenar","🍝","Ceno con mi familia."],
+ ["comer","🍽️","Como en el comedor."],
+ ["beber","🥛","Bebo leche."],
+ ["leer","📖","Leo un libro."],
+ ["aprender","🧠","Aprendo palabras nuevas."],
+ ["escribir","✏️","Escribo en el cuaderno."],
+ ["abrir el libro","📗","Abro el libro."],
+ ["compartir","🤝","Comparto mis colores."]];
+const P=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"];
+const EN={ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]};
+const ends=v=>EN[v.split(" ")[0].slice(-2)];
+const conj=(v,i)=>{const [w,...r]=v.split(" ");return [w.slice(0,-2)+ends(v)[i],...r].join(" ")};
+const stemHTML=(v,i)=>{const [w,...r]=v.split(" ");return w.slice(0,-2)+"<i>"+ends(v)[i]+"</i>"+(r.length?" "+r.join(" "):"")};
+const $=id=>document.getElementById(id),card=$("card"),stage=$("stage");
+let lv=1,deck=[...V.keys()],cur=null,who=0,spinning=null,shown=false;
+function draw(){
+  if(cur==null){card.innerHTML=deck.length?'<p class="msg">Pulsa la tarjeta para barajar</p>':'<p class="msg">¡Ya no quedan tarjetas!</p>';return}
+  const [v,ic,ex]=V[cur];let h='<span class="chip">Nivel '+lv+'</span><span class="left">'+deck.length+' tarjetas</span><div class="pic">'+ic+'</div>';
+  if(lv===1)h+='<div class="big">'+v+'</div>'+(shown?'<div class="ans">'+ex+'</div>':'');
+  if(lv===2)h+=shown?'<div class="big">'+v+'</div><div class="ans">'+ex+'</div>':'<div class="who">¿Qué verbo es?</div>';
+  if(lv===3)h+='<div class="who">'+P[who]+' + '+v+'</div>'+(shown?'<div class="big">'+P[who].split(" ")[0]+' '+stemHTML(v,who)+'</div>':'');
+  card.innerHTML=h;
+}
+function pick(){cur=deck[Math.floor(Math.random()*deck.length)];who=Math.floor(Math.random()*6);shown=false;draw()}
+function toggle(){
+  if(!deck.length)return;
+  if(spinning){clearInterval(spinning);spinning=null;stage.classList.remove("spin");pick();card.classList.remove("stop");void card.offsetWidth;card.classList.add("stop");$("go").textContent="Barajar";return}
+  stage.classList.add("spin");$("go").textContent="Parar";spinning=setInterval(pick,90);
+}
+stage.onclick=toggle;stage.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle()}};
+$("go").onclick=toggle;
+$("see").onclick=()=>{if(cur!=null&&!spinning){shown=!shown;draw()}};
+$("del").onclick=()=>{if(cur==null||spinning)return;deck=deck.filter(x=>x!==cur);cur=null;$("reset").disabled=false;draw()};
+$("reset").onclick=()=>{deck=[...V.keys()];cur=null;$("reset").disabled=true;draw()};
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{lv=+b.dataset.l;document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=false;draw()});
+draw();
+}
+</script>
+</body>
+</html>

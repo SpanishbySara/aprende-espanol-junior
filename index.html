@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprende español junior · Recursos interactivos</title>
+<meta name="claude:search" content="Portada de recursos interactivos de español para niños (10 unidades) y adolescentes (15 unidades). Dos puertas llevan a cada sección; cada unidad es una tarjeta grande de colores que abre su lista de juegos y actividades. Fondo amarillo y tarjetas con borde grueso, como un tablero de clase para proyectar.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* Hermana de «Recursos interactivos»: mismo fondo amarillo, tarjetas gruesas y botones.
+   Niños: amarillo sol. Adolescentes: azul noche, más sobrio. */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  --c1:#13917f;--c2:#e4352b;--c3:#2459d6;--c4:#8a3fd1;--c5:#f07a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(20px,4vw,56px) max(4vw,16px) 48px;transition:background .25s}
+body.teen{--bg:#1f2547;--mute:#c9cdea}
+body.teen header,body.teen footer{color:#fff}
+body.teen footer{border-top-color:rgba(255,255,255,.25)}
+header{max-width:1200px;margin:0 auto clamp(24px,4vw,44px);text-align:center}
+h1{font:800 clamp(44px,7vw,92px)/1 "Baloo 2",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.e{font-family:var(--emo);font-weight:400}
+header p{margin:.6em 0 0;font-weight:800;color:var(--mute);font-size:clamp(17px,1.8vw,22px)}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,26px)}
+.doors{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,3vw,36px)}
+.door{font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none;background:var(--card);border:5px solid var(--ink);border-radius:36px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;transition:transform .12s}
+.door:hover,.door:focus-visible{transform:translateY(-5px)}
+.door:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.door .big{font:clamp(64px,8vw,100px)/1 var(--emo)}
+.door h2{font:800 clamp(40px,5vw,60px)/1 "Baloo 2",system-ui,sans-serif;margin:0}
+.door p{margin:0;color:var(--mute);font-weight:800}
+.door .go{margin-top:auto;align-self:flex-start;color:#fff;background:var(--col);border:3px solid var(--ink);border-radius:99px;padding:10px 22px;font-weight:800;font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-weight:800;font-size:15px;padding:.35em .9em;border-radius:99px;border:3px solid var(--ink);background:#fff}
+.unit{font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .12s;background:var(--card);border:5px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 rgba(0,0,0,.18);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.unit.empty{opacity:.72;box-shadow:none;border-style:dashed;cursor:default}
+body.teen .unit.empty{opacity:.6}
+.unit:not(.empty):hover,.unit:not(.empty):focus-visible{transform:translateY(-4px)}
+.unit:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+body.teen .unit:focus-visible,body.teen .door:focus-visible{outline-color:#fff}
+.lvl{font-weight:800;font-size:15px;color:#5b5141}
+.gram{margin:0;font-size:16px;color:#5b5141}
+.count{margin-top:auto;font-weight:800;color:#5b5141}
+.soon{margin-top:auto;color:#5b5141;font-weight:800}
+.open{max-width:900px;margin:0 auto}
+.section{max-width:1200px;margin:0 auto}
+.bar{max-width:1200px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 20px/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+body.teen .back{border-color:#fff}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.open .unit{margin-top:20px;cursor:default;min-height:0;padding:clamp(22px,3vw,36px)}
+.open .unit h2{font-size:clamp(34px,5vw,56px)}
+.open .games{margin-top:10px;gap:12px}
+.open .games a{font-size:clamp(20px,2.4vw,26px);padding:16px 20px}
+.open .games .ic{font-size:34px}
+[hidden]{display:none!important}
+.num{align-self:flex-start;color:#fff;font:800 15px/1 Nunito,sans-serif;padding:.45em 1em;border-radius:99px;background:var(--col)}
+.unit h2{font:800 30px/1.05 "Baloo 2",system-ui,sans-serif;margin:0}
+.games{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.games a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:var(--col);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:19px;transition:transform .12s}
+.games a:hover,.games a:focus-visible{transform:translateY(-3px)}
+.games a:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.games .ic{font-family:var(--emo);font-weight:400;font-size:28px;line-height:1}
+footer{max-width:1200px;margin:56px auto 0;padding-top:24px;border-top:4px dashed rgba(29,26,22,.25);text-align:center;color:var(--mute);font-weight:800}
+footer p{margin:.3em 0}
+footer .about{font-size:20px;color:inherit}
+footer .credit{font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Aprende español junior <span class="e">🎈</span></h1>
+  <p id="lema">Recursos interactivos para niños y adolescentes</p>
+</header>
+<main id="home" class="doors"></main>
+<main id="section" class="section" hidden></main>
+<main id="open" class="open" hidden></main>
+<footer>
+  <p class="about">Creado por la profe <strong>Sara R.</strong></p>
+  <p class="credit">Recursos creados con la ayuda de Claude (Anthropic)</p>
+</footer>
+
+<script>
+/* ============================================================
+   PARA AÑADIR UN JUEGO NUEVO:
+   1. Sube el archivo a la carpeta de su unidad
+      (por ejemplo: ninos/unidad-05/mi-juego.html  o  adolescentes/unidad-03/mi-juego.html).
+   2. Añade una línea en "juegos" de esa unidad, así:
+      { nombre: "Mi juego", icono: "🃏", enlace: "ninos/unidad-05/mi-juego.html" },
+   Cada actividad lleva arriba el botón «Volver a la unidad», que enlaza a
+      ../../index.html#ninos-5   (o #adolescentes-3)
+   (copia el bloque <nav class="volver"> y sus estilos de ninos/unidad-04/canto-bailo-nado.html).
+   ============================================================ */
+const secciones = {
+  ninos: {
+    nombre: "Niños", edad: "10 a 12 años", niveles: "A1 → A2", icono: "🧒", color: "var(--c2)",
+    lema: "Aprende español jugando",
+    unidades: [
+      { numero: 1,  nivel: "A1", titulo: "¡Hola! Me presento", gramatica: "Me llamo, tengo… años, soy de…", juegos: [] },
+      { numero: 2,  nivel: "A1", titulo: "Mi mochila y mi clase", gramatica: "El, la, un, una; hay", juegos: [] },
+      { numero: 3,  nivel: "A1", titulo: "Mi familia y yo", gramatica: "Mi, tu, su; adjetivos", juegos: [] },
+      { numero: 4,  nivel: "A1", titulo: "Estudio español", gramatica: "Verbos de rutina regulares: -ar, -er, -ir", juegos: [
+          { nombre: "Tarjetas de verbos", icono: "🃏", enlace: "ninos/unidad-04/tarjetas-verbos.html" },
+          { nombre: "Puzzle de verbos", icono: "🧩", enlace: "ninos/unidad-04/puzzle-verbos.html" },
+          { nombre: "Bingo de verbos", icono: "🎱", enlace: "ninos/unidad-04/bingo-verbos.html" },
+          { nombre: "Colorea por verbos", icono: "🖍️", enlace: "ninos/unidad-04/colorea-verbos.html" },
+          { nombre: "El final y ¿Quién?", icono: "🎯", enlace: "ninos/unidad-04/el-final.html" },
+          { nombre: "El día de Leo (Ficha)", icono: "🎒", enlace: "ninos/unidad-04/el-dia-de-leo.html" },
+      ] },
+      { numero: 5,  nivel: "A1", titulo: "Como, bebo, leo", gramatica: "Presente: verbos -er", juegos: [] },
+      { numero: 6,  nivel: "A1", titulo: "¿Dónde vives?", gramatica: "Presente: verbos -ir y repaso", juegos: [] },
+      { numero: 7,  nivel: "A1", titulo: "Mi día a día", gramatica: "Me levanto, me ducho, me lavo", juegos: [] },
+      { numero: 8,  nivel: "A2", titulo: "Juego, quiero, puedo", gramatica: "Irregulares e→ie, o→ue", juegos: [] },
+      { numero: 9,  nivel: "A2", titulo: "Voy, hago, tengo", gramatica: "Ir, hacer, tener, ser, estar", juegos: [] },
+      { numero: 10, nivel: "A2", titulo: "¡Nos vamos de vacaciones!", gramatica: "Ir a + infinitivo; hace frío", juegos: [] },
+    ]
+  },
+  adolescentes: {
+    nombre: "Adolescentes", edad: "13 a 17 años", niveles: "A1 → B1", icono: "🎧", color: "var(--c3)",
+    lema: "Español para tu mundo",
+    unidades: [
+      { numero: 1,  nivel: "A1", titulo: "Primer contacto", gramatica: "Ser, tener, llamarse", juegos: [] },
+      { numero: 2,  nivel: "A1", titulo: "Este soy yo", gramatica: "Gustar, encantar; adjetivos", juegos: [] },
+      { numero: 3,  nivel: "A1", titulo: "En el supermercado", gramatica: "Comida; cantidades y envases; ¿cuánto cuesta?", juegos: [
+          { nombre: "El carrito de la compra", icono: "🛒", enlace: "adolescentes/unidad-03/carrito-de-la-compra.html" },
+          { nombre: "Tarjetas del súper", icono: "🃏", enlace: "adolescentes/unidad-03/tarjetas-super.html" },
+      ] },
+      { numero: 4,  nivel: "A1", titulo: "Mi gente", gramatica: "Posesivos; ser y estar", juegos: [] },
+      { numero: 5,  nivel: "A1", titulo: "Dónde vivo", gramatica: "Hay / está; comparativos", juegos: [] },
+      { numero: 6,  nivel: "A2", titulo: "Mis rutinas", gramatica: "Reflexivos; e→ie, o→ue, e→i", juegos: [] },
+      { numero: 7,  nivel: "A2", titulo: "¿Quedamos?", gramatica: "Ir a + infinitivo", juegos: [] },
+      { numero: 8,  nivel: "A2", titulo: "Moda y compras", gramatica: "Demostrativos; lo, la, los, las", juegos: [] },
+      { numero: 9,  nivel: "A2", titulo: "¿Qué has hecho?", gramatica: "Perfecto e indefinido", juegos: [] },
+      { numero: 10, nivel: "A2", titulo: "Cuando era pequeño", gramatica: "Pretérito imperfecto", juegos: [] },
+      { numero: 11, nivel: "B1", titulo: "Historias de viaje", gramatica: "Indefinido / imperfecto", juegos: [] },
+      { numero: 12, nivel: "B1", titulo: "Cuerpo y mente", gramatica: "Imperativo; deber, tener que", juegos: [] },
+      { numero: 13, nivel: "B1", titulo: "Vida conectada", gramatica: "Creo que / no creo que", juegos: [] },
+      { numero: 14, nivel: "B1", titulo: "Mi futuro", gramatica: "Futuro y condicional", juegos: [] },
+      { numero: 15, nivel: "B1", titulo: "El mundo que queremos", gramatica: "Subjuntivo: deseos", juegos: [] },
+    ]
+  }
+};
+
+const colores = ["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+const $ = id => document.getElementById(id);
+const home = $("home"), section = $("section"), open = $("open");
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const color = u => colores[(u.numero - 1) % colores.length];
+const backBtn = (txt, href) => { const a = el("a", "back"); a.href = href; a.append(el("span", "arr", "←"), document.createTextNode(txt)); return a; };
+const head = (u, card) => {
+  card.style.setProperty("--col", color(u));
+  card.append(el("span", "num", "Unidad " + u.numero), el("h2", null, u.titulo), el("span", "lvl", u.gramatica));
+};
+
+for (const [id, s] of Object.entries(secciones)) {
+  const d = el("a", "door"); d.href = "#" + id; d.style.setProperty("--col", s.color);
+  const tags = el("div", "tags");
+  tags.append(el("span", null, s.edad), el("span", null, s.unidades.length + " unidades"));
+  d.append(el("span", "big", s.icono), el("h2", null, s.nombre), tags, el("p", null, s.lema), el("span", "go", "Entrar →"));
+  home.append(d);
+}
+
+const show = () => {
+  const h = location.hash.slice(1);
+  const m = h.match(/^(ninos|adolescentes)(?:-(\d+))?$/);
+  const s = m && secciones[m[1]];
+  const u = s && m[2] && s.unidades.find(x => x.numero === +m[2] && x.juegos.length);
+  home.hidden = !!s; section.hidden = !s || !!u; open.hidden = !u;
+  section.textContent = ""; open.textContent = "";
+  document.body.classList.toggle("teen", !!s && m[1] === "adolescentes");
+  $("titulo").innerHTML = s ? s.nombre + ' <span class="e">' + s.icono + "</span>" : 'Aprende español junior <span class="e">🎈</span>';
+  $("lema").textContent = s ? s.lema + " · " + s.edad : "Recursos interactivos para niños y adolescentes";
+  if (!s) return window.scrollTo(0, 0);
+  if (u) {
+    const card = el("section", "unit"); head(u, card);
+    const ul = el("ul", "games");
+    for (const j of u.juegos) {
+      const li = el("li"), a = el("a"); a.href = j.enlace;
+      a.append(el("span", "ic", j.icono || "🎮"), document.createTextNode(j.nombre));
+      li.append(a); ul.append(li);
+    }
+    card.append(ul); open.append(backBtn("Todas las unidades", "#" + m[1]), card);
+    return window.scrollTo(0, 0);
+  }
+  const bar = el("div", "bar"); bar.append(backBtn("Inicio", "#")); section.append(bar);
+  const grid = el("div", "grid");
+  for (const x of s.unidades) {
+    const card = el(x.juegos.length ? "button" : "section", "unit" + (x.juegos.length ? "" : " empty"));
+    head(x, card);
+    if (x.juegos.length) {
+      const n = x.juegos.length;
+      card.append(el("p", "count", n + (n === 1 ? " actividad" : " actividades") + " →"));
+      card.onclick = () => { location.hash = m[1] + "-" + x.numero; };
+    } else card.append(el("p", "soon", "Próximamente"));
+    grid.append(card);
+  }
+  section.append(grid);
+  window.scrollTo(0, 0);
+};
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

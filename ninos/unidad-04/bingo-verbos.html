@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo de verbos · Estudio español</title>
+<meta name="claude:search" content="Bingo de verbos para niños, unidad 4 Estudio español: un bombo saca bolas con un verbo en español (comer, escribir, leer…) y el alumno tacha en su cartón de 9 casillas el dibujo con la traducción en inglés (to eat, to write, to read). Avisa de línea y de bingo. Verbos regulares de rutina; bombo de colores y cartón grande para la pizarra o la tableta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE a real bingo night in the classroom, loud and happy, for 10-year-olds
+   IDEA a spinning bingo drum spits out a ball; the child stamps her own 3x3 card
+   PICTURE the drum with tumbling coloured balls beside the big ball just drawn; the card below
+   COLOUR sunny yellow ground, cream card, red drum, balls in the site's five colours, red stamp
+   TYPE Baloo 2 + Nunito; LAYOUT back button, drum + ball side by side, card, drawn-ball strip */
+:root{--bg:#ffd23f;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--blue:#2459d6;--ok:#1f9d55;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Nunito,system-ui,sans-serif;padding:clamp(12px,2.5vw,36px) max(3vw,16px) 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font:800 clamp(36px,5.4vw,66px)/1 "Baloo 2",sans-serif;margin:0}
+.e{font-family:var(--emo);font-weight:400}
+.lead{margin:0;color:var(--mute);font-weight:800}
+button{font:800 18px/1 Nunito,sans-serif;min-height:52px;padding:0 20px;border-radius:16px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--red);border-color:var(--ink);color:#fff;font-size:22px;min-height:64px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.stagebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,32px);align-items:center;background:var(--card);border:5px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(18px,3vw,32px)}
+.drumcol{display:flex;flex-direction:column;align-items:center;gap:14px}
+.drum{width:min(100%,250px);aspect-ratio:1}
+.drum .cage{transform-origin:100px 100px}
+.drum.spin .cage{animation:spin .9s linear infinite}
+.drum.spin .tumble{animation:tumble .45s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tumble{to{transform:translateY(-14px)}}
+.ballcol{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ball{width:clamp(190px,26vw,260px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c,#13917f) 45%,color-mix(in srgb,var(--c,#13917f) 70%,#000) 100%);border:5px solid var(--ink);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.ball .in{width:72%;aspect-ratio:1;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.ball .ic{font:clamp(30px,4vw,44px)/1 var(--emo)}
+.ball .who{font:800 clamp(18px,2.4vw,26px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+.ball .vb{font:800 clamp(26px,3.6vw,40px)/1 "Baloo 2",sans-serif;overflow-wrap:anywhere}
+.ball.empty .in{color:var(--mute);font:800 22px/1.1 "Baloo 2",sans-serif}
+.ball.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{scale:.2;translate:-60% 0}100%{scale:1;translate:0 0}}
+.count{font-weight:800;color:var(--mute)}
+.cardbox{background:var(--card);border:5px solid var(--ink);border-radius:32px;box-shadow:0 10px 0 rgba(0,0,0,.18);padding:clamp(16px,3vw,30px)}
+.cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.cardhead h2{font:800 clamp(28px,3.6vw,40px)/1 "Baloo 2",sans-serif;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.cell{position:relative;min-height:clamp(110px,15vw,150px);border-radius:20px;border:4px solid var(--ink);background:#fff;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.cell .ic{font:clamp(40px,6vw,64px)/1 var(--emo)}
+.cell .en{font:800 clamp(16px,2vw,22px)/1.1 Nunito,sans-serif}
+.cell:nth-child(odd){background:#fff3c2}
+.cell.hit::after{content:"";position:absolute;inset:10%;border-radius:50%;border:7px solid var(--red);background:color-mix(in srgb,var(--red) 18%,transparent);animation:stamp .3s cubic-bezier(.3,1.6,.5,1)}
+.cell.hit{color:var(--mute)}.cell.hit .ic{opacity:.45}
+.cell.line{border-color:var(--ok);box-shadow:inset 0 0 0 4px var(--ok)}
+.cell.no{animation:shake .4s}
+@keyframes stamp{0%{scale:1.6;opacity:0}100%{scale:1;opacity:1}}
+@keyframes shake{25%{translate:-8px 0}75%{translate:8px 0}}
+.fb{font:800 clamp(22px,3vw,32px)/1.2 "Baloo 2",sans-serif;min-height:1.3em;text-align:center;margin:14px 0 0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.big{font-size:clamp(40px,7vw,80px);color:var(--red)}
+.drawn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.drawn span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#fff;border:3px solid var(--c);font-weight:800;font-size:16px}
+details{background:rgba(255,255,255,.5);border-radius:20px;padding:12px 18px;border:3px dashed rgba(29,26,22,.3)}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+.top{display:flex}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+@media(max-width:640px){.stagebox{grid-template-columns:minmax(0,1fr)}.drum{width:170px}}
+@media(prefers-reduced-motion:reduce){.drum.spin .cage,.drum.spin .tumble,.ball.pop,.cell.hit::after,.cell.no{animation:none}.back{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="back" href="../../index.html#ninos-4"><span class="arr">←</span>Volver a la unidad</a></nav>
+<div><h1>Bingo de verbos <span class="e">🎱</span></h1>
+<p class="lead">Saca una bola y lee el verbo. Si su dibujo está en tu cartón, ¡táchalo!</p></div>
+
+<section class="stagebox">
+  <div class="drumcol">
+    <svg class="drum" id="drum" viewBox="0 0 200 220" aria-hidden="true">
+      <rect x="60" y="180" width="80" height="16" rx="6" fill="#1d1a16"/>
+      <path d="M70 180l14-30h32l14 30z" fill="#8a3fd1" stroke="#1d1a16" stroke-width="4"/>
+      <g class="cage">
+        <circle cx="100" cy="100" r="82" fill="#e3f4ff" stroke="#1d1a16" stroke-width="6"/>
+        <path d="M100 18v164M18 100h164M42 42l116 116M158 42L42 158" stroke="#1d1a16" stroke-width="3" opacity=".25"/>
+        <g class="tumble">
+          <circle cx="70" cy="120" r="15" fill="#e4352b" stroke="#1d1a16" stroke-width="3"/>
+          <circle cx="102" cy="132" r="15" fill="#2459d6" stroke="#1d1a16" stroke-width="3"/>
+          <circle cx="134" cy="118" r="15" fill="#13917f" stroke="#1d1a16" stroke-width="3"/>
+          <circle cx="86" cy="96" r="15" fill="#f07a1a" stroke="#1d1a16" stroke-width="3"/>
+          <circle cx="120" cy="90" r="15" fill="#8a3fd1" stroke="#1d1a16" stroke-width="3"/>
+          <circle cx="100" cy="64" r="15" fill="#ffd23f" stroke="#1d1a16" stroke-width="3"/>
+        </g>
+      </g>
+      <circle cx="100" cy="100" r="9" fill="#1d1a16"/>
+    </svg>
+    <button class="go" id="draw">🎱 Sacar bola</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="ballcol">
+    <div class="ball empty" id="ball"><div class="in">Pulsa<br>«Sacar bola»</div></div>
+    <p class="lead" id="hint">¿Qué significa? Busca el dibujo en tu cartón.</p>
+  </div>
+</section>
+
+<section class="cardbox">
+  <div class="cardhead"><h2>Mi cartón</h2><button id="new">🔄 Cartón nuevo</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="fb" id="fb" aria-live="polite"></p>
+</section>
+
+<details><summary>Bolas que han salido</summary><div class="drawn" id="drawn"></div></details>
+</div>
+<script>
+{
+const V=[["desayunar","🥣","to have breakfast"],["estudiar","📚","to study"],["escuchar","👂","to listen"],["hablar","🗣️","to speak"],["cenar","🍝","to have dinner"],["comer","🍽️","to eat"],["beber","🥛","to drink"],["leer","📖","to read"],["aprender","🧠","to learn"],["escribir","✏️","to write"],["abrir","📗","to open"],["compartir","🤝","to share"],["caminar","🚶","to walk"],["cocinar","🍳","to cook"],["dibujar","🎨","to draw"],["cantar","🎤","to sing"],["bailar","💃","to dance"],["nadar","🏊","to swim"],["correr","🏃","to run"],["vivir","🏠","to live"]];
+const COL=["#13917f","#e4352b","#2459d6","#8a3fd1","#f07a1a"];
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let card=[],bag=[],drawn=[],hits=new Set(),lines=0,busy=false;
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function newGame(){
+  card=shuf(V.map((_,i)=>i)).slice(0,9);
+  bag=shuf(V.map((_,i)=>i));drawn=[];hits=new Set();lines=0;busy=false;
+  $("grid").innerHTML=card.map((i,n)=>`<button class="cell" data-n="${n}" aria-label="${V[i][2]}"><span class="ic">${V[i][1]}</span><span class="en">${V[i][2]}</span></button>`).join("");
+  $("ball").className="ball empty";$("ball").style.removeProperty("--c");$("ball").innerHTML='<div class="in">Pulsa<br>«Sacar bola»</div>';
+  $("drawn").innerHTML="";$("fb").textContent="";$("draw").disabled=false;count();
+}
+function count(){$("count").textContent=`Quedan ${bag.length} bolas`}
+$("draw").onclick=()=>{
+  if(busy||!bag.length)return;busy=true;$("draw").disabled=true;
+  const d=$("drum");d.classList.add("spin");
+  setTimeout(()=>{
+    d.classList.remove("spin");const i=bag.pop();drawn.push(i);count();
+    const c=COL[drawn.length%COL.length],ball=$("ball");
+    ball.className="ball";ball.style.setProperty("--c",c);void ball.offsetWidth;ball.classList.add("pop");
+    ball.innerHTML=`<div class="in"><span class="vb">${V[i][0]}</span></div>`;
+    $("drawn").insertAdjacentHTML("afterbegin",`<span style="--c:${c}">${V[i][0]}</span>`);
+    $("fb").className="fb";$("fb").textContent="";
+    busy=false;$("draw").disabled=!bag.length;
+    if(!bag.length&&hits.size<9){$("fb").className="fb no";$("fb").textContent="¡Se acabaron las bolas! Revisa tu cartón."}
+  },1300);
+};
+$("grid").onclick=e=>{
+  const cell=e.target.closest(".cell");if(!cell)return;const n=+cell.dataset.n;
+  if(hits.has(n))return;
+  const i=card[n],fb=$("fb");
+  if(drawn.includes(i)){
+    hits.add(n);cell.classList.add("hit");cell.setAttribute("aria-label",V[i][2]+", tachado");
+    fb.className="fb ok";fb.textContent="¡Muy bien! "+V[i][0]+" = "+V[i][2]+" ✔️";
+    const full=LINES.filter(l=>l.every(x=>hits.has(x)));
+    if(hits.size===9){fb.innerHTML='<span class="big">¡BINGO! 🎉</span>';$("draw").disabled=true;bag=[];count()}
+    else if(full.length>lines){lines=full.length;full.flat().forEach(x=>$("grid").children[x].classList.add("line"));fb.innerHTML='<span class="big">¡LÍNEA! ⭐</span>'}
+  }else{
+    cell.classList.remove("no");void cell.offsetWidth;cell.classList.add("no");
+    fb.className="fb no";fb.textContent="¡Uy! Ese verbo todavía no ha salido.";
+  }
+};
+$("new").onclick=newGame;
+newGame();
+}
+</script>
+</body>
+</html>
