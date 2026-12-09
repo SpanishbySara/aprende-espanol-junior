@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversación con verbos sombrero · Un día en mi vida</title>
+<meta name="claude:search" content="Tarjetas de conversación para adolescentes, unidad 2 Un día en mi vida: preguntas sobre la rutina con verbos sombrero (haces, sales, te pones, traes, ves, sabes, conoces, das). Nivel 1 preguntas sobre ti (respondes con yo: hago, salgo), nivel 2 sobre tu familia y amigos, nivel 3 para preguntar a tu profe con usted. Botón de ayuda con el comienzo de la respuesta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE classroom cards for teenagers, projected or shared on screen
+   IDEA conversation cards: a question to answer aloud, with a help line that starts the answer
+   COLOUR night-blue ground (teen section), cream card, coral prompts, teal answers */
+:root{--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--teal:#13917f;--blue:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.5vw,36px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.stage{flex:1;position:relative;cursor:pointer;outline:none;min-height:380px}
+.card{position:absolute;inset:0;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,52px);box-shadow:0 clamp(6px,.8vw,14px) 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,28px);padding:clamp(56px,9vh,100px) clamp(20px,4vw,60px) clamp(24px,5vh,60px);text-align:center;overflow:hidden}
+.stage:focus-visible .card{outline:5px solid #ffd23f;outline-offset:4px}
+.chip{position:absolute;top:clamp(14px,2.4vh,30px);left:clamp(14px,2vw,34px);color:#fff;background:var(--blue);font:800 clamp(16px,1.8vw,28px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.left{position:absolute;top:clamp(16px,2.6vh,34px);right:clamp(14px,2vw,34px);font-weight:800;color:var(--mute);font-size:clamp(14px,1.3vw,20px)}
+.pic{font:clamp(60px,min(10vw,15vh),170px)/1 var(--emo)}
+.big{font:800 clamp(38px,min(6.4vw,11vh),120px)/1.08 "Baloo 2",system-ui,sans-serif;text-wrap:balance;max-width:24ch}
+.big.q{font-size:clamp(32px,min(5vw,9vh),92px)}
+.who{font:800 clamp(30px,min(5vw,8vh),90px)/1 "Baloo 2",sans-serif;color:var(--red)}
+.hint{font:800 clamp(24px,min(3.4vw,6vh),56px)/1 "Baloo 2",sans-serif;color:var(--mute)}
+.ans{background:var(--teal);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(24px,min(3.6vw,6.5vh),64px)/1.2 "Baloo 2",sans-serif;max-width:min(92%,30ch)}
+.note{font:800 clamp(16px,1.6vw,24px)/1.2 Nunito,sans-serif;color:var(--mute)}
+.gap{display:inline-block;min-width:3.2em;border-bottom:.08em solid currentColor;color:var(--red)}
+mark{background:#ffe27a;color:inherit;border-radius:.2em;padding:0 .12em}
+.ans mark{background:rgba(255,255,255,.28)}
+.msg{font:800 clamp(30px,min(5vw,8vh),80px)/1.1 "Baloo 2",sans-serif;color:var(--mute);text-wrap:balance}
+.spin .card{border-style:dashed}
+.stop{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#e8ecff}
+button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff;min-width:120px}.go:hover{background:#17804a}
+#see{background:#9b6fd6;border-color:#9b6fd6;color:#fff}#see:hover{background:#8459c4}
+#del{background:var(--red);border-color:var(--red);color:#fff}#del:hover{background:#c92a21}
+#reset{background:#7fd3f5;border-color:#7fd3f5}#reset:hover{background:#5fc4ee}
+.lv,.lv:hover{background:#ffc400;border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:#fff;color:var(--ink);border-color:#fff}
+.lv[aria-pressed=true]::before{content:'✓ '}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+h1{font:800 clamp(26px,3.4vw,46px)/1 "Baloo 2",sans-serif;margin:0;color:#fff}
+.e{font-family:var(--emo);font-weight:400}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid #fff;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stop{animation:none}.back{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../../index.html#adolescentes-2"><span class="arr">←</span>Volver a la unidad</a><h1>Conversación con verbos sombrero <span class="e">🎩💬</span></h1></nav>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Barajar o parar las tarjetas">
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Barajar</button>
+  <button id="see">Ayuda para responder</button>
+  <button id="del">Eliminar tarjeta</button>
+  <button id="reset" disabled>Recuperar todas</button>
+  <button class="lv" data-l="1" aria-pressed="true">Nivel 1 · Sobre ti</button>
+  <button class="lv" data-l="2" aria-pressed="false">Nivel 2 · Tu gente</button>
+  <button class="lv" data-l="3" aria-pressed="false">Nivel 3 · Pregunta a tu profe</button>
+</div>
+<script>
+{
+const LEVELS=["Nivel 1 · Sobre ti", "Nivel 2 · Tu gente", "Nivel 3 · Pregunta a tu profe"];
+/* [dibujo, verbo, [pregunta, ayuda] nivel 1, nivel 2, nivel 3]  *palabra* = verbo marcado */
+const C=[["📝", "hacer", ["¿Qué *haces* después de clase?", "*Hago* los deberes y…"], ["¿Qué *hace* tu familia los domingos?", "Mi familia *hace*…"], ["¿Qué *hace* usted los fines de semana?", "*Hago*…"]], ["🚪", "salir", ["¿A qué hora *sales* de casa por la mañana?", "*Salgo* de casa a las…"], ["¿Tus amigos *salen* mucho los fines de semana?", "Mis amigos *salen*…"], ["¿A qué hora *sale* usted de casa por la mañana?", "*Salgo* a las…"]], ["👟", "ponerse", ["¿Qué ropa te *pones* para ir al insti?", "Me *pongo* vaqueros, una sudadera y…"], ["¿Qué se *pone* tu mejor amigo o amiga para una fiesta?", "Se *pone*…"], ["¿Qué se *pone* usted para trabajar?", "Me *pongo*…"]], ["🎒", "traer", ["¿Qué *traes* en la mochila?", "*Traigo* los libros, el estuche y…"], ["¿Qué *traen* tus compañeros para el recreo?", "Mis compañeros *traen*…"], ["¿Qué *trae* usted a clase?", "*Traigo*…"]], ["📺", "ver", ["¿Qué series *ves* ahora?", "Ahora *veo*…"], ["¿Qué *ve* tu familia en la tele por la noche?", "Mi familia *ve*…"], ["¿*Ve* usted series en inglés?", "Sí, *veo*… / No, no *veo*…"]], ["🧠", "saber", ["¿*Sabes* cocinar algún plato?", "Sí, *sé* hacer… / No, no *sé*…"], ["¿Tu madre o tu padre *sabe* hablar otro idioma?", "Mi padre *sabe* hablar…"], ["¿Cuántos idiomas *sabe* hablar usted?", "*Sé* hablar…"]], ["🤝", "conocer", ["¿*Conoces* a alguna persona famosa?", "Sí, *conozco* a… / No, no *conozco*…"], ["¿Tus padres *conocen* a todos tus amigos?", "Sí, mis padres *conocen*… / No…"], ["¿Qué países *conoce* usted?", "*Conozco*…"]], ["🎁", "dar", ["¿Qué regalo le *das* a tu mejor amigo en su cumpleaños?", "Le *doy*…"], ["¿Qué te *da* tu familia en tu cumpleaños?", "Mi familia me *da*…"], ["¿*Da* usted clases todos los días?", "Sí, *doy* clases… / No…"]], ["🛏️", "hacer la cama", ["¿*Haces* tu cama todos los días?", "Sí, *hago* mi cama… / No, no la *hago*…"], ["¿Quién *hace* la comida en tu casa?", "Mi… *hace* la comida."], ["¿*Hace* usted deporte?", "Sí, *hago*… / No, no *hago*…"]], ["🌙", "salir", ["¿Adónde *sales* con tus amigos los sábados?", "*Salgo* al centro / al parque / al cine…"], ["¿Adónde *salen* los jóvenes en tu ciudad?", "Los jóvenes *salen* a…"], ["¿Adónde *sale* usted los sábados?", "*Salgo* a…"]], ["🍽️", "poner la mesa", ["¿*Pones* la mesa en casa?", "Sí, *pongo* la mesa… / No, no la *pongo*…"], ["¿Quién *pone* la mesa en tu casa?", "Mi hermano *pone* la mesa."], ["¿Quién *pone* la mesa en su casa?", "*Pongo* yo la mesa / Mi…"]], ["🚗", "conducir", ["¿Quién *conduce* en tu familia? ¿Y tú, cuándo vas a conducir?", "Mi madre *conduce*… Yo todavía no *conduzco*."], ["¿Tus padres *conducen* para ir al trabajo?", "Sí, *conducen*… / No, van en…"], ["¿*Conduce* usted todos los días?", "Sí, *conduzco*… / No, no *conduzco*…"]]];
+const size=()=>C.length;
+function render(i,shown){const c=C[i],[q,a]=c[1+lv];
+  return '<div class="pic">'+c[0]+'</div><div class="big q">'+mk(q)+'</div>'+(shown?'<div class="ans">'+mk(a)+'</div>':'<div class="note">'+(lv===1?'🎩 Responde con «yo»: ¡lleva sombrero!':lv===3?'Pregunta a tu profe: ¿qué responde?':'Responde con frases completas')+'</div>');
+}
+const $=id=>document.getElementById(id),card=$("card"),stage=$("stage");
+const mk=s=>s.replace(/\*([^*]+)\*/g,"<mark>$1</mark>");
+let lv=1,deck=[],cur=null,spinning=null,shown=false;
+const all=()=>[...Array(size()).keys()];
+function draw(){
+  if(cur==null){card.innerHTML=deck.length?'<p class="msg">Pulsa la tarjeta para barajar</p>':'<p class="msg">¡Ya no quedan tarjetas!</p>';return}
+  card.innerHTML='<span class="chip">'+LEVELS[lv-1]+'</span><span class="left">'+deck.length+' tarjetas</span>'+render(cur,shown);
+}
+function pick(){cur=deck[Math.floor(Math.random()*deck.length)];shown=false;draw()}
+function toggle(){
+  if(!deck.length)return;
+  if(spinning){clearInterval(spinning);spinning=null;stage.classList.remove("spin");pick();card.classList.remove("stop");void card.offsetWidth;card.classList.add("stop");$("go").textContent="Barajar";return}
+  stage.classList.add("spin");$("go").textContent="Parar";spinning=setInterval(pick,90);
+}
+function reset(){if(spinning){clearInterval(spinning);spinning=null;stage.classList.remove("spin");$("go").textContent="Barajar"}deck=all();cur=null;$("reset").disabled=true;draw()}
+stage.onclick=toggle;stage.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle()}};
+$("go").onclick=toggle;
+$("see").onclick=()=>{if(cur!=null&&!spinning){shown=!shown;draw()}};
+$("del").onclick=()=>{if(cur==null||spinning)return;deck=deck.filter(x=>x!==cur);cur=null;$("reset").disabled=false;draw()};
+$("reset").onclick=reset;
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{lv=+b.dataset.l;document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",x===b));reset()});
+reset();
+}
+</script>
+</body>
+</html>
