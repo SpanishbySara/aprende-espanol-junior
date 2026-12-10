@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi post de viaje · He viajado a España</title>
+<meta name="claude:search" content="Actividad para adolescentes, unidad 7 He viajado a España: la alumna crea un post de viaje al estilo de una red social. Elige un destino (Mallorca, París, Roma o Londres), escoge 3 de sus 5 fotos y escribe el texto del post en pretérito perfecto. Al publicar, se marcan los verbos en pretérito perfecto y se avisa si falta el participio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE a teen Spanish class, projected or on a laptop
+   IDEA a social-media travel post built in four steps: destination, pick 3 of 6 photos, caption, publish
+   COLOUR night-blue ground (teen section), cream panels, white phone-style post, pink-orange accent of photo apps */
+:root{--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--ok:#1f9d55;--blue:#2459d6;--pink:#e1306c;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;padding:clamp(12px,2vw,28px) max(2.5vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+h1{font:800 clamp(30px,4vw,54px)/1 "Baloo 2",sans-serif;margin:0;color:#fff}
+.e{font-family:var(--emo);font-weight:400}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(17px,1.5vw,21px)/1 Nunito,sans-serif;min-height:54px;padding:6px 24px 6px 6px;border-radius:99px;border:3px solid #fff;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 26px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+button{font:800 16px/1 Nunito,sans-serif;min-height:46px;padding:0 18px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:active{translate:0 2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.steps li{font-weight:800;color:#c9cdea;border:3px solid #4a527f;border-radius:99px;padding:.35em 1em}
+.steps li.on{background:#ffc400;border-color:#e0a800;color:var(--ink)}
+.steps li.done{color:#fff;border-color:var(--ok)}
+.panel{background:var(--card);border:5px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.35);padding:clamp(16px,2.2vw,30px)}
+.panel h2{margin:0 0 14px;font:800 clamp(26px,3vw,40px)/1.05 "Baloo 2",sans-serif}
+.panel .sub{margin:-6px 0 16px;color:var(--mute);font-weight:800}
+.dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.dest button{min-height:170px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:800 clamp(24px,2.4vw,34px)/1 "Baloo 2",sans-serif;color:#fff;border:4px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.dest .e{font-size:64px;line-height:1}
+.dest small{font:800 15px/1 Nunito,sans-serif;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ph{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;background:linear-gradient(180deg,var(--s) 0 58%,var(--g) 58% 100%)}
+.ph.foto{padding:0;background:#ddd}
+.ph.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .pic{font:clamp(54px,8vw,110px)/1 var(--emo);filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.ph .lab{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(255,255,255,.92);border-radius:10px;padding:.3em .6em;font:800 clamp(13px,1.3vw,17px)/1.15 Nunito,sans-serif;text-align:center}
+.pick{padding:0;border-radius:22px;border:0;background:none;min-height:0}
+.pick[aria-pressed=true] .ph{outline:6px solid var(--pink);outline-offset:3px}
+.pick .n{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;font:800 22px/38px "Baloo 2",sans-serif;text-align:center;border:3px solid #fff;display:none}
+.pick[aria-pressed=true] .n{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.count{font:800 clamp(20px,2vw,28px)/1 "Baloo 2",sans-serif}
+.write{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(14px,2vw,24px);align-items:start}
+@media(max-width:900px){.write{grid-template-columns:1fr}}
+.post{background:#fff;border:4px solid var(--ink);border-radius:24px;overflow:hidden;max-width:420px;width:100%;margin:0 auto;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.ph-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ava{width:44px;height:44px;border-radius:50%;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);padding:3px;flex:none}
+.ava span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;font:22px/1 var(--emo)}
+.who{display:flex;flex-direction:column;gap:2px}
+.who small{color:var(--mute);font-weight:800}
+.user{font:800 16px/1 Nunito,sans-serif;border:0;border-bottom:2px dashed #c9bda6;padding:2px 0;width:12em;background:none}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car .ph{flex:0 0 100%;scroll-snap-align:start;border:0;border-radius:0}
+.car .ph.foto{padding:0;background:#ddd}
+.ph.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .pic{font-size:clamp(90px,16vw,170px)}
+.carnav{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0}
+.carnav button{min-height:40px;padding:0 12px;border-radius:99px;font-size:20px}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#d5cbb7}
+.dots i.on{background:var(--blue)}
+.icons{display:flex;gap:16px;padding:8px 14px 0;font:28px/1 var(--emo)}
+.icons .like{background:none;border:0;padding:0;min-height:0;font:inherit;cursor:pointer}
+.likes{padding:6px 14px 0;font-weight:800}
+.cap{padding:6px 14px 16px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;overflow-wrap:anywhere}
+.cap mark{background:#ffe27a;border-radius:.2em;padding:0 .1em}
+.cap .bad{background:#fde3e1;text-decoration:wavy underline var(--red)}
+.cap .tags{color:var(--blue);font-weight:800}
+textarea{width:100%;min-height:190px;font:600 clamp(18px,1.6vw,22px)/1.5 Nunito,sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:18px;background:#fff;resize:vertical}
+.help h3{margin:0 0 8px;font:800 21px/1.1 "Baloo 2",sans-serif}
+.help ul{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.help li{background:#fff;border:2px solid #d5cbb7;border-radius:10px;padding:.25em .6em;font-weight:800;font-size:16px}
+.help li b{color:var(--pink)}
+.fb{font:800 clamp(19px,1.8vw,26px)/1.25 "Baloo 2",sans-serif;margin:14px 0 0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.final{display:grid;grid-template-columns:minmax(0,420px) minmax(220px,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.final{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+@keyframes pop{0%{scale:1}40%{scale:1.4}100%{scale:1}}
+.pop{animation:pop .4s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="../../index.html#adolescentes-7"><span class="arr">←</span>Volver a la unidad</a>
+  <h1>Mi post de viaje <span class="e">📸</span></h1>
+</div>
+<ol class="steps" id="steps"><li>1 · Destino</li><li>2 · Fotos</li><li>3 · Texto</li><li>4 · ¡Publicado!</li></ol>
+
+<section class="panel" id="s1">
+  <h2>¿Adónde has viajado?</h2>
+  <p class="sub">Elige tu destino.</p>
+  <div class="dest" id="dest"></div>
+</section>
+
+<section class="panel" id="s2" hidden>
+  <h2 id="s2t"></h2>
+  <p class="sub">Elige 3 fotos de las 5 para tu post.</p>
+  <div class="grid" id="grid"></div>
+  <div class="row">
+    <button id="b2">← Otro destino</button>
+    <span class="count" id="cnt" aria-live="polite"></span>
+    <button class="go" id="n2" disabled>Siguiente →</button>
+  </div>
+</section>
+
+<section id="s3" hidden>
+  <div class="write">
+    <div class="panel">
+      <h2>Escribe tu post</h2>
+      <p class="sub">Cuenta qué has hecho en tu viaje. Usa el pretérito perfecto: <i>he visitado, he comido, ha hecho sol…</i> Escribe por lo menos una frase para cada foto.</p>
+      <label for="txt" class="sub" style="display:block;margin:0 0 6px">Tu texto:</label>
+      <textarea id="txt" placeholder="Esta semana he estado en…"></textarea>
+      <div class="row">
+        <button id="b3">← Cambiar fotos</button>
+        <button id="hint" aria-expanded="false">💡 Ideas</button>
+        <button class="go" id="pub">Publicar</button>
+      </div>
+      <p class="fb" id="fb3" aria-live="polite"></p>
+    </div>
+    <aside class="panel help" id="ideas" hidden>
+      <h3>Tus fotos</h3><ul id="hPhotos"></ul>
+      <h3>¿Cuándo?</h3><ul><li>hoy</li><li>esta mañana</li><li>esta semana</li><li>este verano</li><li>ya</li><li>todavía no</li><li>nunca</li><li>alguna vez</li></ul>
+      <h3>El tiempo</h3><ul><li><b>Ha hecho</b> sol</li><li><b>Ha hecho</b> calor</li><li><b>Ha llovido</b></li><li><b>Ha hecho</b> frío</li><li><b>Ha nevado</b></li></ul>
+      <h3>¿Qué tal?</h3><ul><li>¡<b>Ha sido</b> increíble!</li><li>Me <b>ha encantado</b></li><li>Lo <b>he pasado</b> genial</li><li><b>Ha sido</b> un poco aburrido</li><li>No me <b>ha gustado</b> nada</li></ul>
+    </aside>
+  </div>
+</section>
+
+<section id="s4" hidden>
+  <div class="final">
+    <article class="post" aria-label="Tu post">
+      <div class="ph-head"><div class="ava"><span id="ava"></span></div><div class="who"><input class="user" id="user" value="mi_viaje" aria-label="Tu nombre de usuario"><small id="loc"></small></div></div>
+      <div class="car" id="car" tabindex="0" aria-label="Fotos del post"></div>
+      <div class="carnav"><button id="prev" aria-label="Foto anterior">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Foto siguiente">›</button></div>
+      <div class="icons"><button class="like" id="like" aria-label="Me gusta">🤍</button><span>💬</span><span>📤</span></div>
+      <p class="likes" id="likes"></p>
+      <div class="cap" id="cap"></div>
+    </article>
+    <div class="panel">
+      <h2>¡Publicado! 🎉</h2>
+      <p class="fb" id="fb4"></p>
+      <p class="sub" style="margin-top:12px">Los verbos en amarillo están en pretérito perfecto.</p>
+      <div class="row"><button id="b4">← Editar el texto</button><button class="go" id="again">Nuevo viaje</button></div>
+    </div>
+  </div>
+</section>
+<script>
+{
+/* DESTINOS: nombre, bandera, color, fotos [dibujo, lugar, cielo, suelo, idea en pretérito perfecto] */
+const D=[
+ {n:"Mallorca",f:"🏝️",c:"#13917f",l:"Mallorca, España",ph:[
+  ["fotos/mallorca-1.jpg","El tranvía de Sóller","","","<b>He ido</b> en el tranvía de Sóller"],
+  ["fotos/mallorca-2.jpg","En bici por Formentor","","","<b>He montado</b> en bici hasta Formentor"],
+  ["fotos/mallorca-3.jpg","El mercado","","","<b>He comprado</b> fruta en el mercado"],
+  ["fotos/mallorca-4.jpg","Una cala","","","<b>He tomado</b> el sol en una cala"],
+  ["fotos/mallorca-5.jpg","Un matcha en Santa Catalina","","","<b>He tomado</b> un matcha en Santa Catalina"]]},
+ {n:"París",f:"🇫🇷",c:"#2459d6",l:"París, Francia",ph:[
+  ["fotos/paris-1.jpg","Vistas a la Torre Eiffel","","","<b>He dormido</b> en un hotel con vistas a la Torre Eiffel"],
+  ["fotos/paris-2.jpg","Desayuno en el parque","","","<b>He desayunado</b> un cruasán en el parque"],
+  ["fotos/paris-3.jpg","Una pastelería","","","<b>He comprado</b> macarons en una pastelería"],
+  ["fotos/paris-4.jpg","Las Galerías Lafayette","","","<b>He ido</b> de compras a las Galerías Lafayette"],
+  ["fotos/paris-5.jpg","Un barco por el Sena","","","<b>He paseado</b> en barco por el Sena"]]},
+ {n:"Roma",f:"🇮🇹",c:"#e4352b",l:"Roma, Italia",ph:[
+  ["fotos/roma-1.jpg","Comida al lado del Coliseo","","","<b>He comido</b> pizza al lado del Coliseo"],
+  ["fotos/roma-2.jpg","Un helado italiano","","","<b>He probado</b> un helado delante de la Fontana di Trevi"],
+  ["fotos/roma-3.jpg","La Fontana di Trevi","","","<b>He tirado</b> una moneda a la Fontana di Trevi"],
+  ["fotos/roma-4.jpg","El Coliseo","","","<b>He visitado</b> el Coliseo"],
+  ["fotos/roma-5.jpg","Las calles del Trastevere","","","<b>He paseado</b> por las calles del Trastevere"]]},
+ {n:"Londres",f:"🇬🇧",c:"#8a3fd1",l:"Londres, Reino Unido",ph:[
+  ["fotos/londres-1.jpg","El Big Ben en invierno","","","<b>Ha nevado</b> y <b>he visto</b> el Big Ben"],
+  ["fotos/londres-2.jpg","Una librería antigua","","","<b>He comprado</b> un libro en una librería antigua"],
+  ["fotos/londres-3.jpg","Casas de colores en Notting Hill","","","<b>He paseado</b> por Notting Hill"],
+  ["fotos/londres-4.jpg","Un osito Paddington","","","<b>He comprado</b> un osito Paddington"],
+  ["fotos/londres-5.jpg","El cambio de guardia","","","<b>He visto</b> el cambio de guardia delante del Palacio de Buckingham"]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let d=null,sel=[],slide=0,liked=false;
+const photo=p=>p[0].includes("/")?`<div class="ph foto"><img src="${p[0]}" alt="${p[1]}" loading="lazy"><span class="lab">${p[1]}</span></div>`:`<div class="ph" style="--s:${p[2]};--g:${p[3]}"><span class="pic" aria-hidden="true">${p[0]}</span><span class="lab">${p[1]}</span></div>`;
+
+function step(n){
+  ["s1","s2","s3","s4"].forEach((s,i)=>$(s).hidden=i!==n-1);
+  [...$("steps").children].forEach((li,i)=>{li.className=i===n-1?"on":i<n-1?"done":""});
+  window.scrollTo({top:0});
+}
+$("dest").innerHTML=D.map((x,i)=>`<button data-i="${i}" style="background:${x.c}"><span class="e">${x.f}</span>${x.n}<small>${x.ph.length} fotos</small></button>`).join("");
+$("dest").onclick=e=>{const b=e.target.closest("button");if(!b)return;const nd=D[+b.dataset.i];if(nd!==d){d=nd;sel=[];$("txt").value=""}drawGrid();step(2)};
+
+function drawGrid(){
+  $("s2t").textContent="Tus fotos de "+d.n+" "+d.f;
+  $("grid").innerHTML=d.ph.map((p,i)=>{const k=sel.indexOf(i);return `<button class="pick" data-i="${i}" aria-pressed="${k>=0}" aria-label="${p[1]}"><div style="position:relative">${photo(p)}<span class="n">${k+1}</span></div></button>`}).join("");
+  $("cnt").textContent=sel.length+" de 3 fotos";
+  $("n2").disabled=sel.length!==3;
+}
+$("grid").onclick=e=>{const b=e.target.closest(".pick");if(!b)return;const i=+b.dataset.i,k=sel.indexOf(i);
+  if(k>=0)sel.splice(k,1);else if(sel.length<3)sel.push(i);else{$("cnt").textContent="¡Solo 3! Quita una foto primero.";return}
+  drawGrid()};
+$("b2").onclick=()=>step(1);
+$("n2").onclick=()=>{$("hPhotos").innerHTML=sel.map(i=>`<li>${d.ph[i][4]}…</li>`).join("");$("fb3").textContent="";step(3);$("txt").focus()};
+$("b3").onclick=()=>{drawGrid();step(2)};
+$("hint").onclick=e=>{const on=$("ideas").hidden;$("ideas").hidden=!on;e.currentTarget.setAttribute("aria-expanded",on)};
+
+/* pretérito perfecto: haber + participio (-ado, -ido, -ído o irregular) */
+const AUX="he|has|ha|hemos|habéis|habeis|han";
+const IRR="hecho|visto|dicho|escrito|puesto|vuelto|roto|abierto|descubierto|devuelto|muerto|deshecho|resuelto";
+const RX_OK=new RegExp(`(^|[^\\p{L}])((?:${AUX})\\s+(?:\\p{L}*(?:ado|ido|ído)|${IRR}))(?![\\p{L}])`,"giu");
+const RX_BAD=new RegExp(`(^|[^\\p{L}])((?:${AUX})\\s+\\p{L}*(?:ar|er|ir))(?![\\p{L}])`,"giu");
+function analyse(t){
+  const ok=[...t.matchAll(RX_OK)].length,bad=[...t.matchAll(RX_BAD)].map(m=>m[2]);
+  return {ok,bad};
+}
+function feedback(a){
+  if(a.bad.length)return ["no","Ojo: «"+a.bad[0]+"». Después de he, ha, han… va el participio (-ado, -ido)."];
+  if(a.ok<3)return ["no","Has usado "+a.ok+" verbo"+(a.ok===1?"":"s")+" en pretérito perfecto. Escribe por lo menos 3, uno por foto."];
+  return ["ok","¡Muy bien! Has usado "+a.ok+" verbos en pretérito perfecto. 👏"];
+}
+$("pub").onclick=()=>{
+  const t=$("txt").value.trim(),a=analyse(t);
+  if(!t){$("fb3").className="fb no";$("fb3").textContent="Escribe tu texto primero.";return}
+  const [k,m]=feedback(a);
+  if(k==="no"&&a.ok<1){$("fb3").className="fb no";$("fb3").textContent=m;return}
+  drawPost(t);$("fb4").className="fb "+k;$("fb4").textContent=m;step(4);
+};
+function drawPost(t){
+  $("ava").textContent=d.f;$("loc").textContent="📍 "+d.l;
+  $("car").innerHTML=sel.map(i=>photo(d.ph[i])).join("");
+  $("dots").innerHTML=sel.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
+  slide=0;liked=false;$("like").textContent="🤍";
+  const n=40+Math.floor(Math.random()*200);$("likes").dataset.n=n;$("likes").textContent="Le gusta a "+n+" personas";
+  let h=esc(t).replace(RX_BAD,'$1<span class="bad">$2</span>').replace(RX_OK,"$1<mark>$2</mark>").replace(/\n/g,"<br>");
+  const tags=" #"+d.n.replace(/\s/g,"")+" #HeViajado #Viaje";
+  $("cap").innerHTML=`<b id="capu"></b> ${h}<br><span class="tags">${esc(tags)}</span>`;
+  $("capu").textContent=$("user").value||"mi_viaje";
+}
+$("user").oninput=()=>{const c=$("capu");if(c)c.textContent=$("user").value||"mi_viaje"};
+const go=i=>{const c=$("car");slide=Math.max(0,Math.min(sel.length-1,i));c.scrollTo({left:slide*c.clientWidth,behavior:"smooth"})};
+$("prev").onclick=()=>go(slide-1);$("next").onclick=()=>go(slide+1);
+$("car").onscroll=()=>{const c=$("car"),i=Math.round(c.scrollLeft/c.clientWidth);slide=i;[...$("dots").children].forEach((x,j)=>x.className=j===i?"on":"")};
+$("car").onkeydown=e=>{if(e.key==="ArrowLeft")go(slide-1);if(e.key==="ArrowRight")go(slide+1)};
+$("like").onclick=e=>{liked=!liked;const n=+$("likes").dataset.n+(liked?1:0);e.currentTarget.textContent=liked?"❤️":"🤍";e.currentTarget.classList.remove("pop");void e.currentTarget.offsetWidth;e.currentTarget.classList.add("pop");$("likes").textContent="Le gusta a "+n+" personas"};
+$("b4").onclick=()=>step(3);
+$("again").onclick=()=>{d=null;sel=[];$("txt").value="";step(1)};
+step(1);
+}
+</script>
+</body>
+</html>
