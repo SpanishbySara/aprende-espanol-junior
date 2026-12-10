@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Completa el viaje · He viajado a España</title>
+<meta name="claude:search" content="Actividad para adolescentes, unidad 7 He viajado a España: textos de viaje (una postal desde Madrid, un diario de Sevilla y un correo desde Tenerife) en pretérito perfecto. A veces falta el verbo haber (he, has, ha, hemos, habéis, han) y a veces el participio (-ado, -ido). Se escribe en los huecos y se comprueba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE a teen Spanish class, projected or shared on screen
+   IDEA travel texts with gaps: sometimes the helper verb (he, ha, han…) is missing, sometimes the participle
+   COLOUR night-blue ground (teen section), cream postcard, blue gaps for haber, orange gaps for participles */
+:root{--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--ok:#1f9d55;--aux:#2459d6;--part:#f07a1a;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;padding:clamp(12px,2vw,28px) max(2.5vw,14px) 40px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+h1{font:800 clamp(30px,4vw,54px)/1 "Baloo 2",sans-serif;margin:0;color:#fff}
+.e{font-family:var(--emo);font-weight:400}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(17px,1.5vw,21px)/1 Nunito,sans-serif;min-height:54px;padding:6px 24px 6px 6px;border-radius:99px;border:3px solid #fff;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 26px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+button{font:800 16px/1 Nunito,sans-serif;min-height:46px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:active{translate:0 2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tx[aria-pressed=true],#help[aria-pressed=true]{background:#ffc400;border-color:#e0a800}
+.tx[aria-pressed=true]::before,#help[aria-pressed=true]::before{content:'✓ '}
+#check{background:var(--ok);border-color:var(--ok);color:#fff}
+#sol{background:#7fd3f5;border-color:#7fd3f5}
+#clear{background:var(--red);border-color:var(--red);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:clamp(14px,2vw,24px);align-items:start}
+.layout.nohelp{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:5px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.35);padding:clamp(16px,2.4vw,34px)}
+.post{position:relative}
+.stamp{position:absolute;top:clamp(12px,1.6vw,22px);right:clamp(12px,1.6vw,22px);font:clamp(40px,4.4vw,64px)/1 var(--emo);border:3px dashed var(--part);border-radius:12px;padding:6px;background:#fff;rotate:6deg}
+.kind{display:inline-block;font:800 clamp(14px,1.3vw,18px)/1 Nunito,sans-serif;color:#fff;background:var(--aux);border-radius:99px;padding:.4em 1em;margin-bottom:10px}
+.post h2{margin:0 0 12px;font:800 clamp(28px,3.4vw,48px)/1.05 "Baloo 2",sans-serif;padding-right:90px}
+.text{font:600 clamp(20px,2.2vw,30px)/2 Nunito,sans-serif;margin:0}
+.text p{margin:0 0 .5em}
+.sign{font:800 clamp(22px,2.4vw,34px)/1 "Baloo 2",sans-serif;color:var(--mute);margin-top:.4em}
+.gap{display:inline-flex;align-items:baseline;gap:.2em;white-space:nowrap}
+.gap input{font:800 clamp(19px,2.1vw,28px)/1 "Baloo 2",sans-serif;padding:.05em .3em;border:3px solid var(--aux);border-radius:10px;background:#eef2ff;color:var(--ink);text-align:center}
+.gap.a input{width:4.6em}
+.gap.p input{width:6.6em;border-color:var(--part);background:#fff3e6}
+.gap .inf{font:800 .78em/1 Nunito,sans-serif;color:var(--part)}
+.gap input.ok{border-color:var(--ok);background:#dff5e6}
+.gap input.tilde{border-color:#e0a800;background:#fff4c2}
+.gap input.no{border-color:var(--red);background:#fde3e1}
+.given{font-weight:800}
+.given.a{color:var(--aux)}
+.given.p{color:var(--part)}
+.fix{font:800 .7em/1 Nunito,sans-serif;color:#8a6500}
+.score{font:800 clamp(20px,2vw,28px)/1.1 "Baloo 2",sans-serif;margin:16px 0 0;min-height:1.2em}
+.help h3{margin:0 0 8px;font:800 22px/1.1 "Baloo 2",sans-serif}
+.help table{border-collapse:collapse;width:100%;margin-bottom:16px;font-size:18px}
+.help td{padding:5px 8px;border-bottom:2px dashed #e2d8c4}
+.help td:last-child{font-weight:800;color:var(--aux)}
+.rule{font-weight:800;font-size:18px;margin:0 0 8px}
+.rule b{color:var(--part)}
+.legend{color:#c9cdea;font-weight:800;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.legend span::before{content:'';display:inline-block;width:1em;height:1em;border-radius:4px;vertical-align:-.15em;margin-right:6px;border:3px solid var(--c);background:var(--b)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="../../index.html#adolescentes-7"><span class="arr">←</span>Volver a la unidad</a>
+  <h1>Completa el viaje <span class="e">🧳</span></h1>
+</div>
+<p class="legend"><span style="--c:#2459d6;--b:#eef2ff">Falta el verbo haber: he, has, ha…</span><span style="--c:#f07a1a;--b:#fff3e6">Falta el participio: viajado, comido…</span></p>
+<div class="opts" id="texts"></div>
+<div class="layout" id="layout">
+  <main class="panel post">
+    <span class="stamp" id="stamp" aria-hidden="true"></span>
+    <span class="kind" id="kind"></span>
+    <h2 id="title"></h2>
+    <div class="text" id="text"></div>
+    <div class="opts" style="margin:22px 0 0">
+      <button id="check">Comprobar</button>
+      <button id="sol">Ver soluciones</button>
+      <button id="clear">Borrar todo</button>
+      <button id="help" aria-pressed="true">Ayuda</button>
+    </div>
+    <p class="score" id="score" aria-live="polite"></p>
+  </main>
+  <aside class="panel help" id="helpBox">
+    <h3>Haber</h3>
+    <table>
+      <tr><td>yo</td><td>he</td></tr>
+      <tr><td>tú</td><td>has</td></tr>
+      <tr><td>él / ella</td><td>ha</td></tr>
+      <tr><td>nosotros/as</td><td>hemos</td></tr>
+      <tr><td>vosotros/as</td><td>habéis</td></tr>
+      <tr><td>ellos / ellas</td><td>han</td></tr>
+    </table>
+    <h3>Participio</h3>
+    <p class="rule">viaj<b>ar</b> → viaj<b>ado</b></p>
+    <p class="rule">com<b>er</b> → com<b>ido</b></p>
+    <p class="rule">sub<b>ir</b> → sub<b>ido</b></p>
+    <p class="rule" style="color:var(--mute);font-size:16px">¡Ojo! ir → ido, ser → sido</p>
+  </aside>
+</div>
+<script>
+{
+/* Textos. {he} = falta el verbo haber (se ve el participio).
+   [participio|infinitivo] = falta el participio (se ve el verbo haber).
+   Una línea en blanco = párrafo nuevo. La última línea es la firma. */
+const T=[
+ {nombre:"Postal desde Madrid",kind:"Una postal",sello:"🏙️",titulo:"¡Hola, Marta!",firma:"Un beso, Lucía",texto:
+`Este verano mi familia y yo {hemos} viajado a Madrid en tren. ¡Me {ha} encantado!
+
+Esta mañana {he} [visitado|visitar] el Museo del Prado con mi madre. Mis hermanos no {han} entrado al museo: ellos {han} [jugado|jugar] en el parque del Retiro. A mediodía {hemos} [comido|comer] un bocadillo de calamares en la Plaza Mayor.
+
+Hoy {ha} hecho mucho calor. 🥵 Esta tarde mi padre {ha} [comprado|comprar] entradas para ver un partido en el Bernabéu. ¡Qué ilusión!
+
+¿Y tú? ¿Qué tal {has} [pasado|pasar] la semana?`},
+ {nombre:"Diario de Sevilla",kind:"Mi diario",sello:"💃",titulo:"Querido diario:",firma:"Paula",texto:
+`Hoy {he} [llegado|llegar] a Sevilla en avión con mi clase. El viaje {ha} sido corto, pero mi amiga Nerea {ha} [dormido|dormir] todo el tiempo. 😴
+
+Por la mañana {hemos} [paseado|pasear] por el barrio de Santa Cruz y {hemos} subido a la Giralda. Los profesores nos {han} [explicado|explicar] la historia de la ciudad.
+
+Por la tarde {ha} [llovido|llover] un poco ☔, así que {hemos} [tomado|tomar] chocolate con churros en una cafetería.
+
+Esta noche {he} [bailado|bailar] flamenco por primera vez. ¡{Ha} sido un día genial!`},
+ {nombre:"Correo desde Tenerife",kind:"Un correo",sello:"🌋",titulo:"¡Hola, chicos!",firma:"Un abrazo, Carla",texto:
+`¿Qué tal? ¿{Habéis} [recibido|recibir] mis fotos? Esta semana {he} [estado|estar] en Tenerife con mis tíos. {Hemos} venido en barco desde Cádiz.
+
+Hoy {hemos} [subido|subir] al Teide en teleférico. ¡Qué frío! 🥶 Después mi primo Leo {ha} [nadado|nadar] en una playa de arena negra y yo {he} [buceado|bucear] con mis gafas nuevas. Mis tíos {han} [alquilado|alquilar] un coche para mañana.
+
+¿Y vosotros? ¿{Habéis} [ido|ir] a la playa este fin de semana? Y tú, Hugo, ¿{has} [aprobado|aprobar] el examen de mates?`}
+];
+const $=id=>document.getElementById(id);
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+const plain=s=>norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let cur=0;
+
+T.forEach((t,i)=>{const b=document.createElement("button");b.className="tx";b.textContent=t.nombre;b.onclick=()=>{cur=i;draw()};$("texts").append(b)});
+
+/* la palabra que va al lado del hueco (participio visible o haber visible) */
+function draw(){
+  const t=T[cur];
+  document.querySelectorAll(".tx").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+  $("stamp").textContent=t.sello;$("kind").textContent=t.kind;$("title").textContent=t.titulo;$("score").textContent="";
+  let n=0;
+  const html=t.texto.split(/\n\s*\n/).map(par=>{
+    /* {aux} participio  |  aux [part|inf] */
+    let h=esc(par)
+      .replace(/\{([^}]+)\}\s+(?!\[)(\S+?)(?=[\s.,!?¡¿:;]|$)/g,(m,a,p)=>`<span class="gap a"><input data-w="${a}" aria-label="verbo haber delante de ${p}" autocomplete="off" spellcheck="false" id="g${n++}"></span> <span class="given p">${p}</span>`)
+      .replace(/\{([^}]+)\}\s+\[([^|\]]+)\|([^\]]+)\]/g,(m,a,p,inf)=>`<span class="given a">${a}</span> <span class="gap p"><input data-w="${p}" aria-label="participio de ${inf}" autocomplete="off" spellcheck="false" id="g${n++}"><span class="inf">(${inf})</span></span>`);
+    return "<p>"+h+"</p>";
+  }).join("")+'<p class="sign">'+esc(t.firma)+'</p>';
+  $("text").innerHTML=html;
+}
+function check(showAll){
+  const ins=[...$("text").querySelectorAll("input")];let ok=0;
+  ins.forEach(inp=>{
+    const want=inp.dataset.w,g=inp.parentNode;g.querySelector(".fix")?.remove();
+    inp.classList.remove("ok","tilde","no");
+    if(showAll&&norm(inp.value)!==norm(want))inp.value=want;
+    if(norm(inp.value)===norm(want)){inp.classList.add("ok");ok++}
+    else if(plain(inp.value)===plain(want)&&inp.value.trim()){inp.classList.add("tilde");const f=document.createElement("span");f.className="fix";f.textContent="¡tilde! "+want;g.append(f);ok++}
+    else if(inp.value.trim())inp.classList.add("no");
+  });
+  const tot=ins.length;
+  $("score").textContent=showAll?"Aquí tienes las soluciones.":ok===tot?"¡Perfecto! "+ok+" de "+tot+" 🎉":ok+" de "+tot+". ¡Sigue intentándolo!";
+  $("score").style.color=ok===tot&&!showAll?"var(--ok)":"";
+}
+$("check").onclick=()=>check(false);
+$("sol").onclick=()=>check(true);
+$("clear").onclick=draw;
+$("help").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);$("helpBox").hidden=!on;$("layout").classList.toggle("nohelp",!on)};
+$("text").addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"&&e.key==="Enter")check(false)});
+draw();
+}
+</script>
+</body>
+</html>
