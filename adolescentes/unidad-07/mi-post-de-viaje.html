@@ -11,7 +11,7 @@
 /* VOICE a teen Spanish class, projected or on a laptop
    IDEA a social-media travel post built in four steps: destination, pick 3 of 6 photos, caption, publish
    COLOUR night-blue ground (teen section), cream panels, white phone-style post, pink-orange accent of photo apps */
-:root{--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--ok:#1f9d55;--blue:#2459d6;--pink:#e1306c;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+:root{color-scheme:light;--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--ok:#1f9d55;--blue:#2459d6;--pink:#e1306c;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;padding:clamp(12px,2vw,28px) max(2.5vw,14px) 40px}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
@@ -73,11 +73,16 @@ button:disabled{opacity:.45;cursor:default}
 .icons{display:flex;gap:16px;padding:8px 14px 0;font:28px/1 var(--emo)}
 .icons .like{background:none;border:0;padding:0;min-height:0;font:inherit;cursor:pointer}
 .likes{padding:6px 14px 0;font-weight:800}
-.cap{padding:6px 14px 16px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;overflow-wrap:anywhere}
+.cap{color:var(--txt,#1d1a16);padding:6px 14px 16px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;overflow-wrap:anywhere}
 .cap mark{background:#ffe27a;border-radius:.2em;padding:0 .1em}
 .cap .bad{background:#fde3e1;text-decoration:wavy underline var(--red)}
 .cap .tags{color:var(--blue);font-weight:800}
-textarea{width:100%;min-height:190px;font:600 clamp(18px,1.6vw,22px)/1.5 Nunito,sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:18px;background:#fff;resize:vertical}
+textarea{width:100%;min-height:190px;font:600 clamp(18px,1.6vw,22px)/1.5 Nunito,sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:18px;background:#fff;color:var(--txt,#1d1a16);resize:vertical}
+.tools{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px}
+.tools .grp{display:flex;gap:6px;align-items:center}
+.sw{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 3px var(--ink)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 7px #ffc400}
+.emo{width:48px;min-height:46px;padding:0;font:26px/1 var(--emo);background:#fff}
 .help h3{margin:0 0 8px;font:800 21px/1.1 "Baloo 2",sans-serif}
 .help ul{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .help li{background:#fff;border:2px solid #d5cbb7;border-radius:10px;padding:.25em .6em;font-weight:800;font-size:16px}
@@ -122,6 +127,17 @@ textarea{width:100%;min-height:190px;font:600 clamp(18px,1.6vw,22px)/1.5 Nunito,
       <h2>Escribe tu post</h2>
       <p class="sub">Cuenta qué has hecho en tu viaje. Usa el pretérito perfecto: <i>he visitado, he comido, ha hecho sol…</i> Escribe por lo menos una frase para cada foto.</p>
       <label for="txt" class="sub" style="display:block;margin:0 0 6px">Tu texto:</label>
+      <div class="tools">
+        <div class="grp" role="group" aria-label="Color de la letra" id="cols">
+          <button class="sw" data-c="#2459d6" style="--c:#2459d6" aria-label="Azul" aria-pressed="false"></button>
+          <button class="sw" data-c="#e4352b" style="--c:#e4352b" aria-label="Rojo" aria-pressed="false"></button>
+          <button class="sw" data-c="#e1306c" style="--c:#ff5fa2" aria-label="Rosa" aria-pressed="false"></button>
+          <button class="sw" data-c="#1d1a16" style="--c:#1d1a16" aria-label="Negro" aria-pressed="true"></button>
+        </div>
+        <div class="grp" role="group" aria-label="Emojis" id="emos">
+          <button class="emo" aria-label="Triste">😢</button><button class="emo" aria-label="Súper alegre">🤩</button><button class="emo" aria-label="Enamorada">😍</button><button class="emo" aria-label="Llorar">😭</button><button class="emo" aria-label="Yummy">😋</button>
+        </div>
+      </div>
       <textarea id="txt" placeholder="Esta semana he estado en…"></textarea>
       <div class="row">
         <button id="b3">← Cambiar fotos</button>
@@ -253,6 +269,8 @@ $("car").onkeydown=e=>{if(e.key==="ArrowLeft")go(slide-1);if(e.key==="ArrowRight
 $("like").onclick=e=>{liked=!liked;const n=+$("likes").dataset.n+(liked?1:0);e.currentTarget.textContent=liked?"❤️":"🤍";e.currentTarget.classList.remove("pop");void e.currentTarget.offsetWidth;e.currentTarget.classList.add("pop");$("likes").textContent="Le gusta a "+n+" personas"};
 $("b4").onclick=()=>step(3);
 $("again").onclick=()=>{d=null;sel=[];$("txt").value="";step(1)};
+$("cols").onclick=e=>{const b=e.target.closest(".sw");if(!b)return;document.body.style.setProperty("--txt",b.dataset.c);document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("emos").onclick=e=>{const b=e.target.closest(".emo");if(!b)return;const t=$("txt"),a=t.selectionStart??t.value.length,z=t.selectionEnd??a;t.value=t.value.slice(0,a)+b.textContent+t.value.slice(z);t.focus();t.selectionStart=t.selectionEnd=a+b.textContent.length};
 step(1);
 }
 </script>
