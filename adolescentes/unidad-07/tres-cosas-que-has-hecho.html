@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres cosas que has hecho · He viajado a España</title>
+<meta name="claude:search" content="Actividad oral para adolescentes, unidad 7 He viajado a España: tarjetas con una pregunta en pretérito perfecto (¿Qué has hecho esta mañana? ¿Has viajado este año? ¿Has probado alguna comida rara?) y el estudiante responde con tres frases, marcadas 1-2-3. Tres grupos: hoy y esta semana, este mes y este año, alguna vez en tu vida. Botón de ayuda con comienzos de frase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+/* VOICE classroom cards for teenagers, projected or shared on screen
+   IDEA one pretérito perfecto question at a time; the student says three sentences, ticked off 1-2-3
+   COLOUR night-blue ground (teen section), cream card, coral prompts, teal answers */
+:root{--bg:#1f2547;--ink:#1d1a16;--card:#fffdf6;--mute:#5b5141;--red:#e4352b;--teal:#13917f;--blue:#2459d6;--emo:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(12px,2.5vw,36px) max(3vw,16px);gap:clamp(10px,1.6vw,20px);min-height:100vh}
+.stage{flex:1;position:relative;cursor:pointer;outline:none;min-height:380px}
+.card{position:absolute;inset:0;background:var(--card);border:clamp(4px,.4vw,6px) solid var(--ink);border-radius:clamp(24px,3vw,52px);box-shadow:0 clamp(6px,.8vw,14px) 0 rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,28px);padding:clamp(56px,9vh,100px) clamp(20px,4vw,60px) clamp(24px,5vh,60px);text-align:center;overflow:hidden}
+.stage:focus-visible .card{outline:5px solid #ffd23f;outline-offset:4px}
+.chip{position:absolute;top:clamp(14px,2.4vh,30px);left:clamp(14px,2vw,34px);color:#fff;background:var(--blue);font:800 clamp(16px,1.8vw,28px)/1 Nunito,sans-serif;padding:.4em 1em;border-radius:99px}
+.left{position:absolute;top:clamp(16px,2.6vh,34px);right:clamp(14px,2vw,34px);font-weight:800;color:var(--mute);font-size:clamp(14px,1.3vw,20px)}
+.pic{font:clamp(60px,min(10vw,15vh),170px)/1 var(--emo)}
+.big{font:800 clamp(38px,min(6.4vw,11vh),120px)/1.08 "Baloo 2",system-ui,sans-serif;text-wrap:balance;max-width:24ch}
+.big.q{font-size:clamp(32px,min(5vw,9vh),92px)}
+.who{font:800 clamp(30px,min(5vw,8vh),90px)/1 "Baloo 2",sans-serif;color:var(--red)}
+.hint{font:800 clamp(24px,min(3.4vw,6vh),56px)/1 "Baloo 2",sans-serif;color:var(--mute)}
+.ans{background:var(--teal);color:#fff;border-radius:.5em;padding:.3em .8em;font:800 clamp(24px,min(3.6vw,6.5vh),64px)/1.2 "Baloo 2",sans-serif;max-width:min(92%,30ch)}
+.note{font:800 clamp(16px,1.6vw,24px)/1.2 Nunito,sans-serif;color:var(--mute)}
+.gap{display:inline-block;min-width:3.2em;border-bottom:.08em solid currentColor;color:var(--red)}
+mark{background:#ffe27a;color:inherit;border-radius:.2em;padding:0 .12em}
+.slots{display:flex;gap:clamp(10px,1.6vw,22px);justify-content:center}
+.slot{width:clamp(56px,min(7vw,11vh),110px);height:clamp(56px,min(7vw,11vh),110px);min-height:0;padding:0;border-radius:50%;border:clamp(3px,.35vw,5px) dashed var(--mute);background:transparent;color:var(--mute);font:800 clamp(26px,min(3.6vw,6vh),54px)/1 "Baloo 2",sans-serif;display:grid;place-items:center}
+.slot:hover{background:#f3efe2}
+.slot[aria-pressed=true],.slot[aria-pressed=true]:hover{border-style:solid;border-color:var(--teal);background:var(--teal);color:#fff}
+.done{font:800 clamp(22px,min(3vw,5vh),44px)/1 "Baloo 2",sans-serif;color:var(--teal)}
+.helps{display:flex;flex-direction:column;gap:.35em;align-items:center}
+.helps .ans{font-size:clamp(18px,min(2.4vw,3.8vh),40px);padding:.15em .7em;max-width:min(92%,40ch)}
+.big.q.sm{font-size:clamp(26px,min(3.6vw,6.4vh),64px)}
+.ans mark{background:rgba(255,255,255,.28)}
+.msg{font:800 clamp(30px,min(5vw,8vh),80px)/1.1 "Baloo 2",sans-serif;color:var(--mute);text-wrap:balance}
+.spin .card{border-style:dashed}
+.stop{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{scale:.94}100%{scale:1}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button{font:800 16px/1 Nunito,sans-serif;min-height:48px;padding:0 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:#e8ecff}
+button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+button:active{translate:0 2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:#1f9d55;border-color:#1f9d55;color:#fff;min-width:120px}.go:hover{background:#17804a}
+#see{background:#9b6fd6;border-color:#9b6fd6;color:#fff}#see:hover{background:#8459c4}
+#del{background:var(--red);border-color:var(--red);color:#fff}#del:hover{background:#c92a21}
+#reset{background:#7fd3f5;border-color:#7fd3f5}#reset:hover{background:#5fc4ee}
+.lv,.lv:hover{background:#ffc400;border-color:#e0a800}
+.lv[aria-pressed=true],.lv[aria-pressed=true]:hover{background:#fff;color:var(--ink);border-color:#fff}
+.lv[aria-pressed=true]::before{content:'✓ '}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+h1{font:800 clamp(26px,3.4vw,46px)/1 "Baloo 2",sans-serif;margin:0;color:#fff}
+.e{font-family:var(--emo);font-weight:400}
+.back{display:inline-flex;align-items:center;gap:12px;font:800 clamp(18px,1.6vw,22px)/1 Nunito,sans-serif;min-height:56px;padding:6px 26px 6px 6px;border-radius:99px;border:3px solid #fff;background:var(--ink);color:#fff;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .12s}
+.back .arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffd23f;color:var(--ink);font:800 28px/1 Nunito,sans-serif;padding-bottom:3px}
+.back:hover{transform:translateX(-4px)}
+.back:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.stop{animation:none}.back{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a class="back" href="../../index.html#adolescentes-7"><span class="arr">←</span>Volver a la unidad</a><h1>Tres cosas que has hecho <span class="e">🗣️✨</span></h1></nav>
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Barajar o parar las tarjetas">
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<div class="bar">
+  <button class="go" id="go">Barajar</button>
+  <button id="see">Ayuda para responder</button>
+  <button id="del">Eliminar tarjeta</button>
+  <button id="reset" disabled>Recuperar todas</button>
+  <button class="lv" data-l="1" aria-pressed="true">Hoy y esta semana</button>
+  <button class="lv" data-l="2" aria-pressed="false">Este mes y este año</button>
+  <button class="lv" data-l="3" aria-pressed="false">Alguna vez en tu vida</button>
+</div>
+<script>
+{
+const LEVELS=["Hoy y esta semana","Este mes y este año","Alguna vez en tu vida"];
+/* [dibujo, pregunta, [3 ejemplos de ayuda]]  *palabra* = participio irregular, marcado */
+const C=[[
+["🌅","¿Qué has hecho esta mañana?",["Me he levantado a las…","He desayunado…","He venido al insti en…"]],
+["📅","¿Qué has hecho esta semana?",["He ido a…","He quedado con…","He estudiado para…"]],
+["📝","¿Has hecho muchos deberes hoy?",["Sí, he *hecho*… / No, no he *hecho*…","He terminado los deberes de…","Todavía no he empezado…"]],
+["🍽️","¿Qué has comido hoy?",["He desayunado…","He comido…","He bebido…"]],
+["🏫","¿Qué has hecho hoy en el insti?",["He tenido clase de…","He hablado con…","He aprendido…"]],
+["📱","¿Qué has visto hoy en el móvil?",["He *visto* un vídeo de…","He leído…","He mandado mensajes a…"]],
+["👟","¿Has hecho deporte esta semana?",["Sí, he jugado al… / No, no he…","He corrido…","He ido al gimnasio / a la piscina…"]],
+["🎧","¿Qué música has escuchado esta semana?",["He escuchado canciones de…","He descubierto…","He bailado…"]],
+["🤝","¿Con quién has hablado hoy?",["He hablado con…","Le he *dicho* a mi amigo que…","He llamado a…"]],
+["😂","¿Qué cosa divertida te ha pasado esta semana?",["Me he reído mucho con…","He jugado a…","Mi amigo y yo hemos…"]],
+["😩","¿Qué cosa aburrida has hecho esta semana?",["He tenido que…","He ordenado…","He esperado…"]],
+["🏠","¿Has ayudado en casa esta semana?",["He *puesto* la mesa…","He hecho la cama…","He sacado la basura / al perro…"]],
+["📺","¿Qué series o películas has visto esta semana?",["He *visto*…","Me ha gustado mucho porque…","Todavía no he terminado…"]],
+["🎮","¿A qué has jugado esta semana?",["He jugado a…","He ganado / perdido…","He jugado con…"]],
+["🌙","¿Qué has hecho esta tarde / este fin de semana?",["He salido con…","He dormido…","He ido a…"]],
+],[
+["✈️","¿Has viajado este año?",["Sí, he viajado a… / No, no he viajado…","He ido en avión / en tren / en coche…","He *visto*… / He visitado…"]],
+["📚","¿Has estudiado mucho este mes?",["He estudiado para el examen de…","He sacado buena nota en…","He *hecho* un trabajo de…"]],
+["🧑‍🤝‍🧑","¿Has conocido a alguien nuevo o nueva este año?",["He conocido a…","Es de… y tiene… años.","Hemos…"]],
+["🎉","¿Qué fiestas has celebrado este año?",["He celebrado mi cumpleaños en…","He ido a una fiesta de…","He comido / he bailado…"]],
+["📖","¿Has leído algún libro este año?",["He leído…","Me ha gustado / no me ha gustado porque…","Ahora estoy leyendo… (no he terminado)"]],
+["🛍️","¿Qué te has comprado este mes?",["Me he comprado…","He gastado… euros.","He ahorrado para…"]],
+["🎤","¿Has ido a algún concierto o espectáculo este año?",["He ido a un concierto de…","He *visto* una obra de teatro…","He cantado…"]],
+["🧠","¿Qué cosas nuevas has aprendido este año?",["He aprendido a…","He descubierto que…","He empezado a…"]],
+["⚽","¿Qué deportes has practicado este año?",["He jugado al…","He aprendido a nadar / patinar…","He participado en…"]],
+["🏆","¿Qué has hecho bien este año? ¿De qué estás orgulloso u orgullosa?",["He aprobado…","He mejorado en…","He ganado…"]],
+["🤦","¿Qué errores has cometido este año?",["He olvidado…","He perdido…","He llegado tarde a…"]],
+["🎁","¿Qué regalos has recibido este año?",["He recibido…","Mi familia me ha regalado…","Yo he regalado… a…"]],
+["🏙️","¿Qué sitios nuevos has visitado este año?",["He visitado…","He ido por primera vez a…","He comido en…"]],
+["🐶","¿Qué ha cambiado en tu vida este año?",["He cambiado de…","Me he cortado el pelo…","Mi familia y yo hemos…"]],
+["💪","¿Has cumplido tus propósitos de este año?",["Sí, he… / No, no he…","Todavía no he…","Ya he…"]],
+],[
+["🌍","¿Has estado alguna vez en otro país?",["Sí, he estado en… / No, nunca he estado…","He ido con…","Allí he *visto* / he comido…"]],
+["🐙","¿Has probado alguna comida rara?",["He probado…","Nunca he comido…","Me ha gustado / me ha parecido…"]],
+["🎢","¿Has subido alguna vez a una montaña rusa?",["Sí, he subido a… / No, nunca he subido…","He tenido miedo…","He gritado…"]],
+["🏔️","¿Has hecho alguna vez algo peligroso?",["He *hecho* puenting / escalada…","Nunca he…","Mis padres me han *dicho*…"]],
+["⭐","¿Has conocido alguna vez a una persona famosa?",["He conocido / he *visto* a…","Le he pedido una foto…","Nunca he conocido…"]],
+["🐴","¿Has montado alguna vez a caballo o en camello?",["Sí, he montado… / No, nunca he montado…","He ido en barco / en globo…","Me ha encantado…"]],
+["🎭","¿Has actuado alguna vez delante de mucha gente?",["He actuado en…","He cantado / bailado en…","He estado muy nervioso/a…"]],
+["💔","¿Has perdido alguna vez algo importante?",["He perdido…","Lo he buscado en…","Lo he encontrado / no lo he encontrado…"]],
+["🍳","¿Has cocinado alguna vez para tu familia?",["He cocinado / he *hecho*…","He *puesto*…","A mi familia le ha gustado…"]],
+["🏕️","¿Has dormido alguna vez en una tienda de campaña?",["Sí, he dormido… / No, nunca he dormido…","He ido de campamento a…","He *visto* las estrellas…"]],
+["🥶","¿Has visto alguna vez la nieve?",["He *visto* la nieve en…","He esquiado / he hecho un muñeco…","Nunca he…"]],
+["🎬","¿Has llorado alguna vez con una película?",["He llorado con…","Nunca he llorado…","Me he reído mucho con…"]],
+["🙈","¿Has hecho alguna vez algo vergonzoso?",["Me he caído en…","He *dicho*… a…","He enviado un mensaje a…"]],
+["🦸","¿Has ayudado alguna vez a alguien?",["He ayudado a…","He *escrito*… / He donado…","Me he sentido…"]],
+["🌊","¿Has nadado alguna vez en el mar o en un lago?",["He nadado en…","He buceado / he hecho surf…","Nunca he…"]],
+]];
+
+const $=id=>document.getElementById(id),card=$("card"),stage=$("stage");
+const mk=s=>s.replace(/\*([^*]+)\*/g,"<mark>$1</mark>");
+let lv=1,deck=[],cur=null,spinning=null,shown=false,said=[false,false,false];
+const all=()=>[...Array(C[lv-1].length).keys()];
+function draw(){
+  if(cur==null){card.innerHTML=deck.length?'<p class="msg">Pulsa la tarjeta para barajar</p>':'<p class="msg">¡Ya no quedan tarjetas!</p>';return}
+  const c=C[lv-1][cur],n=said.filter(Boolean).length;
+  card.innerHTML='<span class="chip">'+LEVELS[lv-1]+'</span><span class="left">'+deck.length+' tarjetas</span>'
+    +(shown?'':'<div class="pic">'+c[0]+'</div>')+'<div class="big q'+(shown?' sm':'')+'">'+mk(c[1])+'</div>'
+    +(shown?'<div class="helps">'+c[2].map(a=>'<div class="ans">'+mk(a)+'</div>').join('')+'</div>'
+      :(n===3?'<div class="done">¡Muy bien! Tres frases 🎉</div>':'<div class="note">Di tres frases con el pretérito perfecto</div>'))
+    +'<div class="slots">'+said.map((s,i)=>'<button class="slot" data-i="'+i+'" aria-pressed="'+s+'" aria-label="Frase '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>';
+  card.querySelectorAll(".slot").forEach(b=>b.onclick=e=>{e.stopPropagation();if(spinning)return;said[+b.dataset.i]=!said[+b.dataset.i];draw()});
+}
+function pick(){cur=deck[Math.floor(Math.random()*deck.length)];shown=false;said=[false,false,false];draw()}
+function toggle(){
+  if(!deck.length)return;
+  if(spinning){clearInterval(spinning);spinning=null;stage.classList.remove("spin");pick();card.classList.remove("stop");void card.offsetWidth;card.classList.add("stop");$("go").textContent="Barajar";return}
+  stage.classList.add("spin");$("go").textContent="Parar";spinning=setInterval(pick,90);
+}
+function reset(){if(spinning){clearInterval(spinning);spinning=null;stage.classList.remove("spin");$("go").textContent="Barajar"}deck=all();cur=null;$("reset").disabled=true;draw()}
+stage.onclick=toggle;stage.onkeydown=e=>{if(e.target!==stage)return;if(e.key===" "||e.key==="Enter"){e.preventDefault();toggle()}};
+$("go").onclick=toggle;
+$("see").onclick=()=>{if(cur!=null&&!spinning){shown=!shown;draw()}};
+$("del").onclick=()=>{if(cur==null||spinning)return;deck=deck.filter(x=>x!==cur);cur=null;$("reset").disabled=false;draw()};
+$("reset").onclick=reset;
+document.querySelectorAll(".lv").forEach(b=>b.onclick=()=>{lv=+b.dataset.l;document.querySelectorAll(".lv").forEach(x=>x.setAttribute("aria-pressed",x===b));reset()});
+reset();
+}
+</script>
+</body>
+</html>
