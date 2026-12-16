@@ -1,0 +1,3 @@
+# Esta web es privada: que los buscadores no la muestren.
+User-agent: *
+Disallow: /

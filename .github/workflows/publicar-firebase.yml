@@ -1,0 +1,40 @@
+# Publica la web en Firebase Hosting (spanishbysara-junior.web.app)
+# cada vez que se guarda un cambio en "main".
+# Necesita el secreto FIREBASE_SERVICE_ACCOUNT en GitHub
+# (Settings → Secrets and variables → Actions).
+name: Publicar en Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      PROYECTO: agenda-sara-d399b
+      SITIO: spanishbysara-junior
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Preparar la llave de Firebase
+        env:
+          LLAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$LLAVE" > "$RUNNER_TEMP/llave.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/llave.json" >> "$GITHUB_ENV"
+      - name: Crear el sitio si todavía no existe
+        run: |
+          if npx -y firebase-tools@13 hosting:sites:get "$SITIO" --project "$PROYECTO" >/dev/null 2>&1; then
+            echo "El sitio $SITIO ya existe."
+          else
+            npx -y firebase-tools@13 hosting:sites:create "$SITIO" --project "$PROYECTO" --non-interactive
+          fi
+      - name: Publicar
+        run: npx -y firebase-tools@13 deploy --only hosting --project "$PROYECTO" --non-interactive
+      - name: Borrar la llave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/llave.json"
