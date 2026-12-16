@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La rueda del sabor · En el supermercado</title>
+<meta name="copyright" content="© Spanish by Sara. Todos los derechos reservados.">
+<meta name="claude:search" content="Actividad para adolescentes, unidad 3 En el supermercado: rueda de letras de comida y bebida. Para cada letra hay una pista y la palabra empieza por esa letra o la contiene; se puede pasar y volver. Niveles junior y adolescentes, respuesta escrita o en voz alta, con tiempo opcional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#f7f1e6; --papel:#fffaf1; --borde:#e6dccb; --texto:#3d3a33; --suave:#7a7466;
+    --verde:#7fa77a; --verde-osc:#55814f; --verde-cl:#e3eedd;
+    --rojo:#d9746a; --rojo-cl:#f8e0dc;
+    --ambar:#e6b35c; --ambar-cl:#fbefd6;
+    --sombra:0 6px 20px rgba(90,75,50,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fondo);color:var(--texto);
+       background-image:radial-gradient(circle at 10% 15%,#f2e7d4 0 120px,transparent 121px),radial-gradient(circle at 92% 85%,#e9f0e2 0 160px,transparent 161px);}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+  .logo span.ico{font-size:1.6rem}
+  .btn{border:none;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;transition:transform .1s, filter .15s;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  .btn:hover{filter:brightness(.96)} .btn:active{transform:scale(.97)}
+  .btn-verde{background:var(--verde);color:#fff}
+  .btn-rojo{background:var(--rojo);color:#fff}
+  .btn-ambar{background:var(--ambar);color:#4a3a1a}
+  .btn-claro{background:var(--papel);color:var(--texto);border:2px solid var(--borde)}
+  .btn-peq{padding:7px 14px;font-size:.9rem}
+  main{max-width:1100px;margin:0 auto;padding:6px 18px 30px}
+  .pantalla{display:none} .pantalla.activa{display:block}
+
+  /* Inicio */
+  .tarjeta{background:var(--papel);border:2px solid var(--borde);border-radius:24px;padding:28px;box-shadow:var(--sombra)}
+  .inicio{max-width:720px;margin:10px auto;text-align:center}
+  .inicio h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0 .1em}
+  .inicio p.sub{color:var(--suave);font-size:1.1rem;margin:0 0 22px}
+  .rueda-mini{font-size:2.6rem;letter-spacing:6px}
+  .opciones{display:grid;gap:18px;text-align:left;margin:18px 0 26px}
+  .opciones h3{margin:0 0 8px;font-size:1rem;color:var(--suave);text-transform:uppercase;letter-spacing:.06em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--borde);background:#fff;border-radius:14px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:700;color:var(--texto)}
+  .chip small{display:block;font-weight:500;color:var(--suave);font-size:.82rem}
+  .chip.sel{border-color:var(--verde);background:var(--verde-cl)}
+  .reglas{background:var(--ambar-cl);border-radius:16px;padding:14px 18px;text-align:left;font-size:.98rem;line-height:1.5;margin-bottom:22px}
+  .reglas b{color:#8a5a12}
+
+  /* Juego */
+  .juego{display:grid;grid-template-columns:minmax(300px,1.05fr) 1fr;gap:26px;align-items:center}
+  .rueda{position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto}
+  .letra{position:absolute;width:10.5%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;
+         font-size:clamp(.85rem,2.3vw,1.3rem);background:#fff;border:3px solid var(--borde);color:var(--texto);
+         transform:translate(-50%,-50%);transition:all .25s;user-select:none}
+  .letra.acierto{background:var(--verde);border-color:var(--verde-osc);color:#fff}
+  .letra.fallo{background:var(--rojo);border-color:#b9574d;color:#fff}
+  .letra.pasada{background:var(--ambar-cl);border-color:var(--ambar)}
+  .letra.actual{transform:translate(-50%,-50%) scale(1.28);border-color:var(--verde-osc);box-shadow:0 0 0 5px rgba(127,167,122,.35);z-index:2}
+  .centro{position:absolute;inset:20%;border-radius:50%;background:var(--papel);border:2px dashed var(--borde);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .centro .grande{font-size:clamp(3rem,10vw,6rem);font-weight:900;line-height:1;color:var(--verde-osc)}
+  .marcador{display:flex;gap:14px;margin-top:10px;font-weight:800}
+  .marcador span{padding:4px 10px;border-radius:999px;font-size:.95rem}
+  .m-ok{background:var(--verde-cl);color:var(--verde-osc)} .m-ko{background:var(--rojo-cl);color:#a3463d} .m-pen{background:#efe8da;color:var(--suave)}
+  .reloj{font-size:1.1rem;font-weight:800;color:var(--suave);margin-top:6px}
+  .reloj.poco{color:var(--rojo)}
+
+  .panel{display:flex;flex-direction:column;gap:16px}
+  .tipo{display:inline-block;background:var(--verde-cl);color:var(--verde-osc);font-weight:800;border-radius:999px;padding:6px 14px;align-self:flex-start}
+  .tipo.contiene{background:var(--ambar-cl);color:#8a5a12}
+  .pista{font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.4;font-weight:600;min-height:3.2em}
+  .respuesta{display:flex;gap:10px;flex-wrap:wrap}
+  .respuesta input{flex:1 1 220px;font:inherit;font-size:1.25rem;padding:12px 16px;border-radius:14px;border:2px solid var(--borde);background:#fff;color:var(--texto)}
+  .respuesta input:focus{outline:none;border-color:var(--verde)}
+  .botones{display:flex;gap:10px;flex-wrap:wrap}
+  .aviso{min-height:2.2em;font-weight:800;font-size:1.15rem;border-radius:14px;padding:8px 14px;display:none}
+  .aviso.ok{display:block;background:var(--verde-cl);color:var(--verde-osc)}
+  .aviso.ko{display:block;background:var(--rojo-cl);color:#a3463d}
+  .aviso.paso{display:block;background:var(--ambar-cl);color:#8a5a12}
+  .mostrar-sol{color:var(--suave);font-weight:700;background:none;border:none;cursor:pointer;font:inherit;text-decoration:underline;align-self:flex-start;padding:0}
+  .solucion{font-weight:800;color:var(--verde-osc);font-size:1.2rem}
+  .barra-inf{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+  .pausa-velo{position:fixed;inset:0;background:rgba(247,241,230,.96);display:none;place-items:center;z-index:20;text-align:center}
+  .pausa-velo.activa{display:grid}
+  .pausa-velo h2{font-size:2.4rem;margin:0 0 16px}
+
+  /* Final */
+  .final{max-width:860px;margin:0 auto}
+  .final h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:.1em 0;text-align:center}
+  .final .resumen{text-align:center;font-size:1.2rem;color:var(--suave);margin-bottom:8px}
+  .estrellas{text-align:center;font-size:2.4rem;margin:6px 0 14px;letter-spacing:6px}
+  .tabla{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.98rem}
+  .tabla td{background:#fff;padding:8px 10px;vertical-align:middle}
+  .tabla td:first-child{border-radius:12px 0 0 12px;font-weight:900;text-align:center;width:44px}
+  .tabla td:last-child{border-radius:0 12px 12px 0;text-align:right;white-space:nowrap}
+  .tabla tr.acierto td:first-child{background:var(--verde);color:#fff}
+  .tabla tr.fallo td:first-child{background:var(--rojo);color:#fff}
+  .tabla tr.pasada td:first-child,.tabla tr.pendiente td:first-child{background:var(--ambar-cl)}
+  .tabla .sol{font-weight:800;color:var(--verde-osc)}
+  .tabla .tuya{color:var(--suave);font-size:.9rem}
+  .tabla .def{color:var(--texto)}
+  .acciones-final{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+  .nota{color:var(--suave);font-size:.9rem;text-align:center}
+
+  @media (max-width:820px){
+    .juego{grid-template-columns:1fr}
+    .rueda{width:min(100%,420px)}
+    header{padding:10px 14px}
+    .tarjeta{padding:18px}
+    main{padding:4px 10px 24px}
+    .txt-pc{display:none}
+  }
+  .juego>*{min-width:0}
+  .respuesta input{min-width:0}
+  @keyframes salto{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .salto{animation:salto .35s}
+  .confeti{position:fixed;top:-20px;font-size:1.6rem;pointer-events:none;animation:caer linear forwards;z-index:30}
+  @keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+
+  /* ===== Tema azul ===== */
+  body{background:linear-gradient(160deg,#1fa0e6 0%,#1270d6 55%,#0b55c4 100%) fixed;background-image:none;background:linear-gradient(160deg,#1fa0e6 0%,#1270d6 55%,#0b55c4 100%) fixed;}
+  .fondo-letras{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .fondo-letras span{position:absolute;color:rgba(255,255,255,.07);font-weight:800;filter:blur(1.5px);user-select:none}
+  header,main{position:relative;z-index:1}
+  header .logo{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .letra{background:radial-gradient(circle at 35% 30%,#3d8cff 0%,#1559e0 60%,#0d45b8 100%);color:#fff;border:3px solid rgba(255,255,255,.55);
+         box-shadow:0 3px 8px rgba(0,30,90,.35), inset 0 -3px 6px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .letra.acierto{background:radial-gradient(circle at 35% 30%,#5fd45a,#2e9e2a);border-color:rgba(255,255,255,.7);color:#fff}
+  .letra.fallo{background:radial-gradient(circle at 35% 30%,#ff6b5e,#d1342a);border-color:rgba(255,255,255,.7);color:#fff}
+  .letra.pasada{background:radial-gradient(circle at 35% 30%,#ffd35c,#f0a81c);border-color:rgba(255,255,255,.7);color:#5a3d00;text-shadow:none}
+  .letra.actual{transform:translate(-50%,-50%) scale(1.3);border-color:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.45),0 4px 14px rgba(0,20,70,.45)}
+  .centro{background:transparent;border:none}
+  .centro .grande{color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .reloj{color:#fff} .reloj.poco{color:#ffd35c}
+  .m-ok{background:#2e9e2a;color:#fff} .m-ko{background:#d1342a;color:#fff} .m-pen{background:rgba(255,255,255,.22);color:#fff}
+  .tarjeta{border:none;box-shadow:0 12px 30px rgba(0,25,80,.3)}
+  .btn-verde{background:#1559e0} .chip.sel{border-color:#1559e0;background:#e4eeff}
+  .respuesta input:focus{border-color:#1559e0}
+  .tipo{background:#e4eeff;color:#0d45b8}
+  .btn-claro{border-color:#dbe6f7}
+  .tabla tr.acierto td:first-child{background:#2e9e2a} .tabla tr.fallo td:first-child{background:#d1342a}
+  .tabla td{background:#f4f8ff}
+  .pausa-velo{background:rgba(11,85,196,.95);color:#fff}
+  .izq{display:flex;align-items:center;gap:16px}
+  .back{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;min-height:46px;padding:4px 18px 4px 4px;border-radius:99px;border:3px solid #fff;background:#1d1a16;color:#fff;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .12s}
+  .back .arr{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffd23f;color:#1d1a16;font-size:1.3rem;padding-bottom:3px}
+  .back:hover{transform:translateX(-4px)}
+  @media (max-width:820px){.back{padding:4px}}
+  .credit{text-align:center;color:rgba(255,255,255,.75);font-size:.8rem;margin:0 0 14px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="fondo-letras" id="fondoLetras"></div>
+<header>
+  <div class="izq"><a class="back" href="../../index.html#adolescentes-3"><span class="arr">←</span><span class="txt-pc">Volver a la unidad</span></a><div class="logo"><span class="ico">🍉</span> La rueda del sabor</div></div>
+  <button class="btn btn-claro btn-peq" id="btnPantalla" title="Pantalla completa">⛶<span class="txt-pc"> Pantalla completa</span></button>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section class="pantalla activa" id="pInicio">
+    <div class="tarjeta inicio">
+      <div class="rueda-mini">🍅🥖🧀🍓🥛</div>
+      <h1>La rueda del sabor</h1>
+      <p class="sub">Un abecedario de comida y bebida. ¿Completas la rueda?</p>
+
+      <div class="opciones">
+        <div>
+          <h3>Nivel</h3>
+          <div class="chips" data-grupo="nivel">
+            <button class="chip" data-valor="junior">🧒 Junior<small>Palabras básicas</small></button>
+            <button class="chip sel" data-valor="adolescentes">🧑 Adolescentes<small>Un poco más difícil</small></button>
+          </div>
+        </div>
+        <div>
+          <h3>¿Cómo respondéis?</h3>
+          <div class="chips" data-grupo="modo">
+            <button class="chip sel" data-valor="escribir">⌨️ Escribiendo<small>El alumno escribe la palabra</small></button>
+            <button class="chip" data-valor="voz">🗣️ En voz alta<small>El profe marca acierto o fallo</small></button>
+          </div>
+        </div>
+        <div>
+          <h3>Tiempo</h3>
+          <div class="chips" data-grupo="tiempo">
+            <button class="chip" data-valor="0">Sin tiempo</button>
+            <button class="chip" data-valor="180">3 minutos</button>
+            <button class="chip sel" data-valor="300">5 minutos</button>
+            <button class="chip" data-valor="480">8 minutos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reglas">
+        <b>¿Cómo se juega?</b> Para cada letra hay una pista. La palabra <b>empieza por</b> esa letra o la <b>contiene</b>.
+        Si no la sabes, pulsa <b>«¡Paso!»</b> y vuelves a ella en la siguiente vuelta.
+        La partida termina cuando completas la rueda o se acaba el tiempo.
+      </div>
+      <button class="btn btn-verde" id="btnEmpezar" style="font-size:1.2rem;padding:14px 34px">¡A jugar! 🍽️</button>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section class="pantalla" id="pJuego">
+    <div class="juego">
+      <div class="rueda" id="rueda">
+        <div class="centro">
+          <div class="grande" id="letraGrande">A</div>
+          <div class="marcador">
+            <span class="m-ok" title="Aciertos">✓ <b id="nOk">0</b></span>
+            <span class="m-ko" title="Fallos">✗ <b id="nKo">0</b></span>
+            <span class="m-pen" title="Quedan">… <b id="nPen">27</b></span>
+          </div>
+          <div class="reloj" id="reloj"></div>
+        </div>
+      </div>
+
+      <div class="panel tarjeta">
+        <span class="tipo" id="tipo">Empieza por A</span>
+        <div class="pista" id="pista"></div>
+
+        <div class="respuesta" id="zonaEscribir">
+          <input id="entrada" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la palabra…">
+        </div>
+        <div class="botones" id="botonesEscribir">
+          <button class="btn btn-verde" id="btnComprobar">Comprobar ✓</button>
+          <button class="btn btn-ambar" id="btnPaso">¡Paso! ↻</button>
+        </div>
+        <div class="botones" id="botonesVoz" style="display:none">
+          <button class="btn btn-verde" id="btnBien">✓ Acierto</button>
+          <button class="btn btn-rojo" id="btnMal">✗ Fallo</button>
+          <button class="btn btn-ambar" id="btnPasoVoz">¡Paso! ↻</button>
+        </div>
+        <button class="mostrar-sol" id="btnVerSol" style="display:none">👀 Ver la respuesta (solo el profe)</button>
+        <div class="solucion" id="solVoz" style="display:none"></div>
+
+        <div class="aviso" id="aviso"></div>
+
+        <div class="barra-inf">
+          <button class="btn btn-claro btn-peq" id="btnPausa">⏸ Pausa</button>
+          <button class="btn btn-claro btn-peq" id="btnTerminar">Terminar partida</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="pantalla" id="pFinal">
+    <div class="tarjeta final">
+      <h2 id="tituloFinal">¡Rueda completada!</h2>
+      <div class="estrellas" id="estrellas"></div>
+      <div class="resumen" id="resumen"></div>
+      <div class="acciones-final">
+        <button class="btn btn-verde" id="btnOtra">Jugar otra vez ↻</button>
+        <button class="btn btn-claro" id="btnAjustes">Cambiar nivel o tiempo</button>
+      </div>
+      <p class="nota">¿Alguna respuesta estaba bien escrita de otra forma? El profe puede pulsar «Dar por buena».</p>
+      <table class="tabla" id="tabla"></table>
+    </div>
+  </section>
+</main>
+
+<p class="credit">© Spanish by Sara. Todos los derechos reservados.</p>
+
+<div class="pausa-velo" id="velo">
+  <div>
+    <h2>⏸ Pausa</h2>
+    <button class="btn btn-verde" id="btnSeguir">Seguir jugando ▶</button>
+  </div>
+</div>
+
+<script>
+/* ========= PREGUNTAS =========
+   t: "e" = empieza por, "c" = contiene
+   r: respuesta principal; a: otras respuestas válidas */
+const PREGUNTAS = {
+  junior: [
+    {l:"A",t:"e",p:"Bebida transparente que necesitamos para vivir. La bebemos cuando tenemos sed.",r:"agua"},
+    {l:"B",t:"e",p:"Pan con jamón, queso o tortilla dentro. Lo comemos mucho en el recreo.",r:"bocadillo",a:["bocata"]},
+    {l:"C",t:"e",p:"Dulce marrón hecho con cacao. Puede ser con leche o negro.",r:"chocolate"},
+    {l:"D",t:"e",p:"La primera comida del día, por la mañana.",r:"desayuno"},
+    {l:"E",t:"e",p:"Plato frío con lechuga, tomate, aceite y sal.",r:"ensalada"},
+    {l:"F",t:"e",p:"Fruta pequeña y roja con puntitos por fuera. Es de primavera.",r:"fresa",a:["fresas"]},
+    {l:"G",t:"e",p:"Dulce redondo, plano y crujiente. ¡Me encanta mojarlo en la leche!",r:"galleta",a:["galletas"]},
+    {l:"H",t:"e",p:"Postre muy frío. En verano lo comemos de chocolate, de fresa o de vainilla.",r:"helado"},
+    {l:"I",t:"c",p:"Polvo blanco que se hace con trigo. Con él hacemos el pan y los pasteles.",r:"harina"},
+    {l:"J",t:"e",p:"Embutido de cerdo. El serrano es muy famoso en España.",r:"jamón"},
+    {l:"K",t:"e",p:"Fruta pequeña, marrón y peluda por fuera, y verde por dentro.",r:"kiwi"},
+    {l:"L",t:"e",p:"Bebida blanca que nos da la vaca.",r:"leche"},
+    {l:"M",t:"e",p:"Fruta roja, verde o amarilla. Blancanieves la muerde en el cuento.",r:"manzana"},
+    {l:"N",t:"e",p:"Fruta redonda y de color… ¡naranja! Con ella hacemos zumo.",r:"naranja"},
+    {l:"Ñ",t:"c",p:"Fruta tropical grande, amarilla por dentro y con hojas verdes en la cabeza.",r:"piña"},
+    {l:"O",t:"c",p:"Comida blanca en granos pequeños. Es la base de la paella.",r:"arroz"},
+    {l:"P",t:"e",p:"Lo compramos en la panadería. Una barra de…",r:"pan"},
+    {l:"Q",t:"e",p:"Se hace con leche. Puede ser fresco o curado, y lo ponemos en la pizza.",r:"queso"},
+    {l:"R",t:"e",p:"Bebida fría con burbujas, por ejemplo de naranja o de limón.",r:"refresco",a:["refrescos"]},
+    {l:"S",t:"e",p:"Fruta muy grande: verde por fuera, roja por dentro y con pepitas negras.",r:"sandía"},
+    {l:"T",t:"e",p:"Hortaliza roja y redonda. La usamos en la ensalada y en el gazpacho.",r:"tomate"},
+    {l:"U",t:"e",p:"Fruta pequeña, verde o morada. En Nochevieja comemos doce.",r:"uva",a:["uvas"]},
+    {l:"V",t:"e",p:"Recipiente de cristal para beber agua.",r:"vaso"},
+    {l:"W",t:"c",p:"Dos rebanadas de pan de molde con jamón y queso dentro.",r:"sándwich",a:["sandwich","sándwiches"]},
+    {l:"X",t:"c",p:"Los tacos y los nachos son comida típica de México. Es comida…",r:"mexicana"},
+    {l:"Y",t:"e",p:"Postre de leche, cremoso. Puede ser natural o de fresa.",r:"yogur",a:["yogurt","yogures"]},
+    {l:"Z",t:"e",p:"Bebida que hacemos con fruta, por ejemplo de naranja.",r:"zumo"}
+  ],
+  adolescentes: [
+    {l:"A",t:"e",p:"Fruta verde con un hueso grande dentro. Es el ingrediente principal del guacamole.",r:"aguacate"},
+    {l:"B",t:"e",p:"Pescado que muchas veces se compra seco y salado. Hay que desalarlo antes de cocinarlo.",r:"bacalao"},
+    {l:"C",t:"e",p:"Fruta roja y pequeña, con rabito y hueso. Suelen venir de dos en dos.",r:"cereza",a:["cerezas"]},
+    {l:"D",t:"e",p:"Comida típica para comer entre horas: caramelos, chuches, pasteles… En plural.",r:"dulces"},
+    {l:"E",t:"e",p:"Verdura de hojas verdes, muy rica en hierro. Siempre en plural.",r:"espinacas"},
+    {l:"F",t:"e",p:"Postre de huevo, leche y azúcar, con caramelo por encima. Tiembla en el plato.",r:"flan"},
+    {l:"G",t:"e",p:"Sopa fría de tomate, pepino y pimiento, típica de Andalucía.",r:"gazpacho"},
+    {l:"H",t:"e",p:"Carne picada y redonda que se come dentro de un pan, a veces con queso.",r:"hamburguesa"},
+    {l:"I",t:"e",p:"Bebida caliente de hierbas, como la manzanilla o el té.",r:"infusión"},
+    {l:"J",t:"e",p:"Legumbre verde y alargada. También se llaman judías verdes.",r:"judías",a:["judia","judía","judias verdes","judías verdes"]},
+    {l:"K",t:"e",p:"Unidad de peso. En la frutería pido «un ___ de tomates».",r:"kilo",a:["kilogramo"]},
+    {l:"L",t:"e",p:"Legumbre pequeña y marrón. Se come en plato de cuchara, con chorizo y verduras.",r:"lentejas"},
+    {l:"M",t:"e",p:"Salsa blanca y espesa hecha con huevo, aceite y sal.",r:"mayonesa"},
+    {l:"N",t:"e",p:"Postre de leche, huevo y azúcar, con canela y una galleta por encima.",r:"natillas"},
+    {l:"Ñ",t:"c",p:"Plato italiano con capas de pasta, carne y bechamel. Se hace en el horno.",r:"lasaña"},
+    {l:"O",t:"e",p:"Fruto del olivo. Con él hacemos aceite. También se llama aceituna.",r:"oliva",a:["olivas","aceituna","aceitunas"]},
+    {l:"P",t:"e",p:"Plato de arroz típico de Valencia, con pollo, conejo o marisco.",r:"paella"},
+    {l:"Q",t:"c",p:"Grasa amarilla que se hace con leche. La ponemos en las tostadas.",r:"mantequilla"},
+    {l:"R",t:"e",p:"En un bar, plato para compartir, más grande que una tapa.",r:"ración"},
+    {l:"S",t:"e",p:"Embutido largo y fino. Se pone dentro del perrito caliente.",r:"salchicha",a:["salchichas"]},
+    {l:"T",t:"e",p:"Plato típico español de huevos y patatas, con o sin cebolla.",r:"tortilla"},
+    {l:"U",t:"c",p:"Lo ponemos en el café o en el yogur para que esté más dulce.",r:"azúcar"},
+    {l:"V",t:"e",p:"La zanahoria, el calabacín y el brócoli son…",r:"verduras",a:["verdura"]},
+    {l:"W",t:"c",p:"«Bocadillo» hecho con pan de molde. Es una palabra que viene del inglés.",r:"sándwich",a:["sandwich"]},
+    {l:"X",t:"c",p:"Verbo: sacar el zumo de una naranja apretándola.",r:"exprimir"},
+    {l:"Y",t:"e",p:"La parte amarilla del huevo.",r:"yema"},
+    {l:"Z",t:"e",p:"Hortaliza larga y naranja. Los conejos la comen en los dibujos animados.",r:"zanahoria",a:["zanahorias"]}
+  ]
+};
+
+/* ========= ESTADO ========= */
+const cfg = {nivel:"adolescentes", modo:"escribir", tiempo:300};
+let enJuego = false, ultimoPorTiempo = false;
+let lista = [], estado = [], respuestas = [], actual = 0, restante = 0, intervalo = null, pausado = false, bloqueado = false;
+const $ = id => document.getElementById(id);
+
+/* Opciones de inicio */
+document.querySelectorAll(".chips").forEach(grupo=>{
+  grupo.addEventListener("click", e=>{
+    const chip = e.target.closest(".chip"); if(!chip) return;
+    grupo.querySelectorAll(".chip").forEach(c=>c.classList.remove("sel"));
+    chip.classList.add("sel");
+    const g = grupo.dataset.grupo, v = chip.dataset.valor;
+    cfg[g] = g==="tiempo" ? Number(v) : v;
+  });
+});
+
+/* Normalizar: minúsculas, sin tildes (pero con ñ), sin artículos */
+function normalizar(s){
+  s = (s||"").toLowerCase().trim().replace(/ñ/g,"\u0001");
+  s = s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\u0001/g,"ñ");
+  s = s.replace(/[^a-zñ ]/g," ").replace(/\s+/g," ").trim();
+  s = s.replace(/^(el|la|los|las|un|una|unos|unas) /,"");
+  return s;
+}
+function esCorrecta(item, txt){
+  const n = normalizar(txt); if(!n) return false;
+  return [item.r, ...(item.a||[])].some(x=>normalizar(x)===n);
+}
+
+/* Construir la rueda */
+function dibujarRueda(){
+  const rueda = $("rueda");
+  rueda.querySelectorAll(".letra").forEach(x=>x.remove());
+  const n = lista.length;
+  lista.forEach((it,i)=>{
+    const ang = (i/n)*2*Math.PI - Math.PI/2;
+    const d = document.createElement("div");
+    d.className = "letra"; d.id = "l"+i; d.textContent = it.l;
+    d.style.left = (50 + 44*Math.cos(ang))+"%";
+    d.style.top  = (50 + 44*Math.sin(ang))+"%";
+    rueda.appendChild(d);
+  });
+}
+function pintar(){
+  lista.forEach((_,i)=>{
+    const d = $("l"+i);
+    d.className = "letra" + (estado[i]!=="pendiente" ? " "+estado[i] : "") + (i===actual && !terminado() ? " actual" : "");
+  });
+  $("nOk").textContent = estado.filter(e=>e==="acierto").length;
+  $("nKo").textContent = estado.filter(e=>e==="fallo").length;
+  $("nPen").textContent = estado.filter(e=>e==="pendiente"||e==="pasada").length;
+}
+function terminado(){ return !estado.some(e=>e==="pendiente"||e==="pasada"); }
+
+function mostrarPregunta(){
+  const it = lista[actual];
+  $("letraGrande").textContent = it.l;
+  const tipo = $("tipo");
+  tipo.textContent = (it.t==="e" ? "Empieza por " : "Contiene la ") + it.l;
+  tipo.classList.toggle("contiene", it.t==="c");
+  $("pista").textContent = it.p;
+  $("entrada").value = "";
+  $("solVoz").style.display = "none";
+  $("solVoz").textContent = "";
+  pintar();
+  if(cfg.modo==="escribir") setTimeout(()=>$("entrada").focus(),50);
+}
+
+function siguiente(){
+  if(terminado()){ return fin(false); }
+  const n = lista.length;
+  for(let k=1;k<=n;k++){
+    const j = (actual+k)%n;
+    if(estado[j]==="pendiente"||estado[j]==="pasada"){ actual=j; break; }
+  }
+  mostrarPregunta();
+}
+
+function aviso(tipo, html){
+  const a = $("aviso"); a.className = "aviso "+tipo; a.innerHTML = html;
+  a.classList.remove("salto"); void a.offsetWidth; a.classList.add("salto");
+}
+function limpiarAviso(){ $("aviso").className="aviso"; }
+
+function responder(resultado, txt){
+  if(bloqueado || pausado) return;
+  const it = lista[actual];
+  if(resultado==="paso"){
+    estado[actual]="pasada";
+    aviso("paso","¡Paso! Volvemos a la "+it.l+" en la siguiente vuelta.");
+  } else if(resultado==="acierto"){
+    estado[actual]="acierto"; respuestas[actual]=txt||it.r;
+    aviso("ok","¡Muy bien! 🎉 <b>"+it.r+"</b>");
+  } else {
+    estado[actual]="fallo"; respuestas[actual]=txt||"";
+    aviso("ko","¡Oh! La respuesta es <b>"+it.r+"</b>.");
+  }
+  pintar();
+  bloqueado = true;
+  setTimeout(()=>{ bloqueado=false; limpiarAviso(); if(enJuego) siguiente(); }, resultado==="fallo" ? 2200 : 1100);
+}
+
+function comprobar(){
+  const txt = $("entrada").value;
+  if(!normalizar(txt)){ $("entrada").focus(); return; }
+  responder(esCorrecta(lista[actual],txt) ? "acierto" : "fallo", txt.trim());
+}
+
+/* Reloj */
+function fmt(s){ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function tic(){
+  if(pausado) return;
+  restante--;
+  $("reloj").textContent = "⏱ "+fmt(Math.max(restante,0));
+  $("reloj").classList.toggle("poco", restante<=30);
+  if(restante<=0 && enJuego){ fin(true); }
+}
+
+function empezar(){
+  lista = PREGUNTAS[cfg.nivel].slice();
+  estado = lista.map(()=> "pendiente");
+  respuestas = lista.map(()=> "");
+  actual = 0; pausado=false; bloqueado=false; enJuego=true;
+  dibujarRueda();
+  const voz = cfg.modo==="voz";
+  $("zonaEscribir").style.display = voz?"none":"flex";
+  $("botonesEscribir").style.display = voz?"none":"flex";
+  $("botonesVoz").style.display = voz?"flex":"none";
+  $("btnVerSol").style.display = voz?"block":"none";
+  clearInterval(intervalo);
+  if(cfg.tiempo>0){
+    restante = cfg.tiempo;
+    $("reloj").textContent = "⏱ "+fmt(restante);
+    $("reloj").classList.remove("poco");
+    intervalo = setInterval(tic,1000);
+    $("btnPausa").style.display="";
+  } else {
+    $("reloj").textContent = ""; $("btnPausa").style.display="none";
+  }
+  limpiarAviso();
+  ver("pJuego");
+  mostrarPregunta();
+}
+
+function fin(porTiempo){
+  clearInterval(intervalo); bloqueado=false;
+  if(porTiempo===undefined) porTiempo=ultimoPorTiempo; const primeraVez=enJuego; enJuego=false; ultimoPorTiempo=!!porTiempo;
+  ver("pFinal");
+  const ok = estado.filter(e=>e==="acierto").length, total = lista.length;
+  const pct = ok/total;
+  $("tituloFinal").textContent = porTiempo ? "⏰ ¡Se acabó el tiempo!" : (terminado() ? "¡Rueda completada!" : "Partida terminada");
+  $("estrellas").textContent = pct>=.9 ? "⭐⭐⭐" : pct>=.6 ? "⭐⭐☆" : pct>=.3 ? "⭐☆☆" : "☆☆☆";
+  $("resumen").innerHTML = "Has acertado <b>"+ok+"</b> de <b>"+total+"</b> letras. " +
+    (pct>=.9 ? "¡Eres un chef! 👩‍🍳" : pct>=.6 ? "¡Muy buen trabajo! 😋" : pct>=.3 ? "¡Bien! Sigue practicando. 🍎" : "¡Ánimo! La próxima vez, mejor. 💪");
+  if(pct>=.6 && primeraVez) confeti();
+  pintarTabla();
+}
+function pintarTabla(){
+  const t = $("tabla"); t.innerHTML="";
+  lista.forEach((it,i)=>{
+    const tr = document.createElement("tr"); tr.className = estado[i];
+    const tuya = estado[i]==="fallo" && respuestas[i] ? '<div class="tuya">Tu respuesta: '+escapar(respuestas[i])+'</div>' : (estado[i]==="pasada"||estado[i]==="pendiente" ? '<div class="tuya">Sin responder</div>' : "");
+    tr.innerHTML = "<td>"+it.l+"</td><td><div class='def'>"+it.p+"</div>"+tuya+"</td><td class='sol'>"+it.r+"</td><td></td>";
+    if(estado[i]!=="acierto"){
+      const b = document.createElement("button");
+      b.className="btn btn-claro btn-peq"; b.textContent="Dar por buena";
+      b.onclick=()=>{ estado[i]="acierto"; fin(); };
+      tr.lastChild.appendChild(b);
+    } else tr.lastChild.textContent = "✓";
+    t.appendChild(tr);
+  });
+}
+function escapar(s){ return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function confeti(){
+  const em = ["🍓","🍉","🍋","🥕","🧀","🍪","🍊","🥑"];
+  for(let i=0;i<28;i++){
+    const s=document.createElement("div"); s.className="confeti";
+    s.textContent=em[i%em.length]; s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2.5+Math.random()*2.5)+"s"; s.style.animationDelay=(Math.random()*1)+"s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),6000);
+  }
+}
+
+function ver(id){ document.querySelectorAll(".pantalla").forEach(p=>p.classList.toggle("activa",p.id===id)); }
+
+/* Letras de fondo */
+(function(){
+  const f=$("fondoLetras"), abc="abcdefghijklmnñopqrstuvwxyz";
+  for(let i=0;i<40;i++){const sp=document.createElement("span");sp.textContent=abc[Math.floor(Math.random()*abc.length)];
+    sp.style.left=Math.random()*100+"vw";sp.style.top=Math.random()*100+"vh";sp.style.fontSize=(40+Math.random()*110)+"px";f.appendChild(sp);}
+})();
+
+/* Eventos */
+$("btnEmpezar").onclick = empezar;
+$("btnComprobar").onclick = comprobar;
+$("btnPaso").onclick = ()=>responder("paso");
+$("btnBien").onclick = ()=>responder("acierto");
+$("btnMal").onclick = ()=>responder("fallo");
+$("btnPasoVoz").onclick = ()=>responder("paso");
+$("btnVerSol").onclick = ()=>{ const s=$("solVoz"); s.textContent="Respuesta: "+lista[actual].r; s.style.display = s.style.display==="none"?"block":"none"; };
+$("entrada").addEventListener("keydown", e=>{ if(e.key==="Enter") comprobar(); });
+$("btnPausa").onclick = ()=>{ pausado=true; $("velo").classList.add("activa"); };
+$("btnSeguir").onclick = ()=>{ pausado=false; $("velo").classList.remove("activa"); if(cfg.modo==="escribir") $("entrada").focus(); };
+$("btnTerminar").onclick = ()=>{ if(!bloqueado) fin(false); };
+$("btnOtra").onclick = empezar;
+$("btnAjustes").onclick = ()=>ver("pInicio");
+$("btnPantalla").onclick = ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+};
+</script>
+</body>
+</html>
