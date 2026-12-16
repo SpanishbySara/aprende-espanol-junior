@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "site": "spanishbysara-junior",
+    "public": ".",
+    "ignore": ["firebase.json", ".firebaserc", "README.md", "**/.*", "**/node_modules/**"],
+    "headers": [
+      { "source": "**", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+    ]
+  }
+}
